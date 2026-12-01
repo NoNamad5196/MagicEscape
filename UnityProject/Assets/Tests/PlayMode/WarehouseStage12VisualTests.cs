@@ -16,6 +16,7 @@ public class WarehouseStage12VisualTests
   Object.FindFirstObjectByType<RigSelector>().Apply(false);
   GameManager.Instance.StartGame();GameManager.Instance.SkipPresentation();yield return null;yield return null;
   string prefix=System.Environment.GetEnvironmentVariable("MAGICESCAPE_STAGE12_BEFORE")=="1"?"stage12-before-":"stage12-after-";
+  if(System.Environment.GetEnvironmentVariable("MAGICESCAPE_STAGE13")=="1") prefix=prefix.Replace("stage12","stage13");
   ArtTests.View(new Vector3(0,0,-2.3f),new Vector3(.1f,1.5f,3.2f));yield return WarehouseDarkeningTests.Capture(prefix+"room");
   if(prefix.Contains("after"))
   {
@@ -52,6 +53,13 @@ public class WarehouseStage12VisualTests
   float fov=Camera.main.fieldOfView;Camera.main.fieldOfView=38;
   ArtTests.View(new Vector3(-2.4f,0,-3.05f),GameObject.Find("Chalkboard").transform.position);
   yield return WarehouseDarkeningTests.Capture(prefix+"chalk");Camera.main.fieldOfView=fov;control.enabled=true;
+  if(prefix.StartsWith("stage13"))
+  {
+   control.enabled=false;
+   var board=GameObject.Find("Chalkboard").transform.position;
+   ArtTests.View(new Vector3(board.x+2f,0,board.z),board);
+   yield return WarehouseDarkeningTests.Capture(prefix+"chalk-two-metres");control.enabled=true;
+  }
   GameObject.Find("Chalkboard").GetComponent<InspectableObject>().Interact(Scenario.Player);
   yield return WarehouseDarkeningTests.Capture(prefix+"chalk-inspect");UIManager.Instance.CloseRead();
   var altar=Object.FindFirstObjectByType<RunePuzzle>().transform;

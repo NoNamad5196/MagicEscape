@@ -44,7 +44,7 @@ namespace MagicEscape.EditorTools
    {
     float cloud=Mathf.PerlinNoise(x*.036f,y*.036f),grain=Mathf.PerlinNoise(x*.81f+11,y*.81f+7);
     float vein=Mathf.SmoothStep(.52f,.55f,Mathf.PerlinNoise(x*.014f,y*.018f))* .025f;
-    colors[y*256+x]=new Color(.27f,.31f,.29f)*( .80f+cloud*.35f+grain*.10f)-new Color(vein,vein,vein);
+    colors[y*256+x]=new Color(.27f,.31f,.29f)*( .94f+cloud*.035f+grain*.09f)-new Color(vein*.3f,vein*.3f,vein*.3f);
    }
    tex.SetPixels(colors);tex.Apply();File.WriteAllBytes(path,tex.EncodeToPNG());Object.DestroyImmediate(tex);
    AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
