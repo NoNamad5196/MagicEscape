@@ -1,0 +1,80 @@
+Mesh renderer AABB penetration > 25mm on all axes; home, individually cleared and all-cleared endpoints; exact Z-rail swept bounds
+Issues: 78
+CLEARED | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+CLEARED | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+CLEARED | WarehouseGeometry/Art_SecondPass/ArtB_Fit_Bookcase_2/ArtB_Bookcase_2/Bookcase_2 <> WarehouseStorage/ScaleBookStack
+CLEARED | WarehouseGeometry/Art_SecondPass/ArtB_Fit_Bookcase_2/ArtB_Bookcase_2/Bookcase_2 <> WarehouseStorage/ToadstoolBarrelLid
+CLEARED | WarehouseGeometry/Art_SecondPass/ArtB_Fit_BookGroup_Medium_1/ArtB_BookGroup_Medium_1/BookGroup_Medium_1 <> WarehouseStorage/ScaleBookStack
+CLEARED | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore
+CLEARED | WarehouseStorage/DustPackingRoll <> WarehouseStorage/IngredientChest/ChestEast
+HOME | Painting_I <> WarehouseStorage/ClearingCrate_I
+HOME | Painting_IV <> WarehouseStorage/ClearingCrate_IV
+HOME | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+HOME | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_Stack_1/ArtB_Book_Stack_1/Book_Stack_1 <> WarehouseStorage/ClearingCrate_IV
+HOME | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+HOME | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore
+RAIL_SWEEP_CLEARED | Painting_I <> WarehouseStorage/ClearingCrate_I
+RAIL_SWEEP_CLEARED | Painting_IV <> WarehouseStorage/ClearingCrate_IV
+RAIL_SWEEP_CLEARED | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+RAIL_SWEEP_CLEARED | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_Stack_1/ArtB_Book_Stack_1/Book_Stack_1 <> WarehouseStorage/ClearingCrate_IV
+RAIL_SWEEP_CLEARED | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+RAIL_SWEEP_CLEARED | WarehouseGeometry/Art_SecondPass/ArtB_Fit_Bookcase_2/ArtB_Bookcase_2/Bookcase_2 <> WarehouseStorage/ScaleBookStack
+RAIL_SWEEP_CLEARED | WarehouseGeometry/Art_SecondPass/ArtB_Fit_Bookcase_2/ArtB_Bookcase_2/Bookcase_2 <> WarehouseStorage/ToadstoolBarrelLid
+RAIL_SWEEP_CLEARED | WarehouseGeometry/Art_SecondPass/ArtB_Fit_BookGroup_Medium_1/ArtB_BookGroup_Medium_1/BookGroup_Medium_1 <> WarehouseStorage/ScaleBookStack
+RAIL_SWEEP_CLEARED | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore
+RAIL_SWEEP_CLEARED | WarehouseStorage/DustPackingRoll <> WarehouseStorage/IngredientChest/ChestEast
+RAIL_SWEEP_HOME | Painting_I <> WarehouseStorage/ClearingCrate_I
+RAIL_SWEEP_HOME | Painting_IV <> WarehouseStorage/ClearingCrate_IV
+RAIL_SWEEP_HOME | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+RAIL_SWEEP_HOME | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_Stack_1/ArtB_Book_Stack_1/Book_Stack_1 <> WarehouseStorage/ClearingCrate_IV
+RAIL_SWEEP_HOME | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+RAIL_SWEEP_HOME | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore
+SINGLE ChestLidHinge | Painting_I <> WarehouseStorage/ClearingCrate_I
+SINGLE ChestLidHinge | Painting_IV <> WarehouseStorage/ClearingCrate_IV
+SINGLE ChestLidHinge | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ChestLidHinge | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_Stack_1/ArtB_Book_Stack_1/Book_Stack_1 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ChestLidHinge | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ChestLidHinge | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore
+SINGLE ClearingCrate_I | Painting_IV <> WarehouseStorage/ClearingCrate_IV
+SINGLE ClearingCrate_I | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ClearingCrate_I | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_Stack_1/ArtB_Book_Stack_1/Book_Stack_1 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ClearingCrate_I | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ClearingCrate_I | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore
+SINGLE ClearingCrate_IV | Painting_I <> WarehouseStorage/ClearingCrate_I
+SINGLE ClearingCrate_IV | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ClearingCrate_IV | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ClearingCrate_IV | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore
+SINGLE DustPackingRoll | Painting_I <> WarehouseStorage/ClearingCrate_I
+SINGLE DustPackingRoll | Painting_IV <> WarehouseStorage/ClearingCrate_IV
+SINGLE DustPackingRoll | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+SINGLE DustPackingRoll | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_Stack_1/ArtB_Book_Stack_1/Book_Stack_1 <> WarehouseStorage/ClearingCrate_IV
+SINGLE DustPackingRoll | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+SINGLE DustPackingRoll | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore
+SINGLE DustPackingRoll | WarehouseStorage/DustPackingRoll <> WarehouseStorage/IngredientChest/ChestEast
+SINGLE MovableBookStack | Painting_I <> WarehouseStorage/ClearingCrate_I
+SINGLE MovableBookStack | Painting_IV <> WarehouseStorage/ClearingCrate_IV
+SINGLE MovableBookStack | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+SINGLE MovableBookStack | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_Stack_1/ArtB_Book_Stack_1/Book_Stack_1 <> WarehouseStorage/ClearingCrate_IV
+SINGLE MovableBookStack | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+SINGLE MovableBookStack | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore
+SINGLE PaintingIIICloth | Painting_I <> WarehouseStorage/ClearingCrate_I
+SINGLE PaintingIIICloth | Painting_IV <> WarehouseStorage/ClearingCrate_IV
+SINGLE PaintingIIICloth | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+SINGLE PaintingIIICloth | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_Stack_1/ArtB_Book_Stack_1/Book_Stack_1 <> WarehouseStorage/ClearingCrate_IV
+SINGLE PaintingIIICloth | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+SINGLE PaintingIIICloth | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore
+SINGLE ScaleBookStack | Painting_I <> WarehouseStorage/ClearingCrate_I
+SINGLE ScaleBookStack | Painting_IV <> WarehouseStorage/ClearingCrate_IV
+SINGLE ScaleBookStack | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ScaleBookStack | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_Stack_1/ArtB_Book_Stack_1/Book_Stack_1 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ScaleBookStack | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ScaleBookStack | WarehouseGeometry/Art_SecondPass/ArtB_Fit_Bookcase_2/ArtB_Bookcase_2/Bookcase_2 <> WarehouseStorage/ScaleBookStack
+SINGLE ScaleBookStack | WarehouseGeometry/Art_SecondPass/ArtB_Fit_BookGroup_Medium_1/ArtB_BookGroup_Medium_1/BookGroup_Medium_1 <> WarehouseStorage/ScaleBookStack
+SINGLE ScaleBookStack | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore
+SINGLE ToadstoolBarrelLid | Painting_I <> WarehouseStorage/ClearingCrate_I
+SINGLE ToadstoolBarrelLid | Painting_IV <> WarehouseStorage/ClearingCrate_IV
+SINGLE ToadstoolBarrelLid | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_7/ArtB_Book_7/Book_7 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ToadstoolBarrelLid | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Book_Stack_1/ArtB_Book_Stack_1/Book_Stack_1 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ToadstoolBarrelLid | WarehouseGeometry/Art_FourthPass/ArtB_Fit_Scroll_2/ArtB_Scroll_2/Scroll_2 <> WarehouseStorage/ClearingCrate_IV
+SINGLE ToadstoolBarrelLid | WarehouseGeometry/Art_SecondPass/ArtB_Fit_Bookcase_2/ArtB_Bookcase_2/Bookcase_2 <> WarehouseStorage/ToadstoolBarrelLid
+SINGLE ToadstoolBarrelLid | WarehouseGeometry/SealDevice/Pedestal <> WarehouseGeometry/SealDevice/SealCore

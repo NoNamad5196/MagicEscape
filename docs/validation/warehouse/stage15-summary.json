@@ -1,0 +1,74 @@
+{
+  "audit": {
+    "before": 78,
+    "after": 0,
+    "unique_before_path_pairs": 10,
+    "contact_tolerance_metres": 0.025,
+    "states": "home, each independently cleared, all cleared, continuous Z-rail swept bounds"
+  },
+  "tests": {
+    "editmode": {
+      "result": "Passed",
+      "total": "30",
+      "passed": "30",
+      "failed": "0",
+      "skipped": "0"
+    },
+    "playmode": {
+      "result": "Passed",
+      "total": "49",
+      "passed": "49",
+      "failed": "0",
+      "skipped": "0"
+    },
+    "visuals": {
+      "result": "Passed",
+      "total": "4",
+      "passed": "4",
+      "failed": "0",
+      "skipped": "0"
+    }
+  },
+  "core": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0
+  },
+  "windows_build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "warnings": 0
+  },
+  "player": {
+    "passed": true,
+    "scene": "Warehouse",
+    "rig": "Desktop",
+    "managedErrors": 0,
+    "exitTrigger": true,
+    "ending": true
+  },
+  "screenshots": [
+    "stage15-chalk-two-metres.png",
+    "stage15-chalk.png",
+    "stage15-item-ing_crystal_dust-cauldron.png",
+    "stage15-item-ing_crystal_dust-held.png",
+    "stage15-item-ing_crystal_dust-home.png",
+    "stage15-item-ing_moonpetal-cauldron.png",
+    "stage15-item-ing_moonpetal-held.png",
+    "stage15-item-ing_moonpetal-home.png",
+    "stage15-item-ing_salamander_scale-cauldron.png",
+    "stage15-item-ing_salamander_scale-held.png",
+    "stage15-item-ing_salamander_scale-home.png",
+    "stage15-item-ing_toadstool-held.png",
+    "stage15-item-ing_toadstool-home.png",
+    "stage15-overlap-chest-after.png",
+    "stage15-overlap-chest-before.png",
+    "stage15-overlap-west-after.png",
+    "stage15-overlap-west-before.png",
+    "stage15-overlap-workbench-after.png",
+    "stage15-overlap-workbench-before.png",
+    "stage15-player-ending.png",
+    "stage15-player-exit-open.png"
+  ],
+  "physical_hmd_verified": false
+}
