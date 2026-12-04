@@ -1,0 +1,49 @@
+{
+  "build": {
+    "target": "StandaloneWindows64",
+    "configuration": "Development",
+    "graphics": "Direct3D11",
+    "scenes": [
+      "Warehouse"
+    ],
+    "result": "Succeeded",
+    "errors": 0,
+    "warnings": 0,
+    "reportedBytes": 231169879,
+    "path": "Builds/Windows/MagicEscape.exe"
+  },
+  "tests": {
+    "editMode": {
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    "playMode": {
+      "passed": 43,
+      "failed": 0,
+      "skipped": 0
+    },
+    "core": {
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0
+    },
+    "stage13Visual": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "player": {
+    "exitCode": 0,
+    "rig": "Desktop",
+    "desktopOverride": false,
+    "runtimeManifest": false,
+    "managedErrors": 0,
+    "nativeXRErrors": 0,
+    "actualExitTrigger": true,
+    "ending": true,
+    "log": "Builds/PlayerSmokeAccepted/Player.log"
+  },
+  "physicalHMDVerified": false,
+  "humanPlaytestVerified": false
+}
