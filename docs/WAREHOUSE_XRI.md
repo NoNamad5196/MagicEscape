@@ -130,3 +130,10 @@ This section supersedes the historical mound/brazier and oil-paint directions ab
 - `WarehouseClearingBuilder.cs` triangle/triangles identifiers are mesh index arrays for the draped cover, not visible alchemical triangles. P3 water/fire marks are pictograms; reviewed hidden/revealed views are in Stage 12 evidence.
 
 Reproduction and candid four-criterion self-review: [Stage 12](validation/warehouse/STAGE12_RESULTS.md). Actual headset and standalone player remain outside software-only acceptance.
+
+## Stage 14 - smaller, separated altar stones
+
+- Warehouse-only P1 stone footprints are 68% of their former width/depth (about .28 x .33m). Thickness, surface height, existing pictograms and Korean names are unchanged. Nonuniform offsets and small individual yaw angles replace the tightly packed regular arrangement; the central reward lid remains clear.
+- Each fixed RuneStone press now explicitly owns one slab-fitted BoxCollider, shared by desktop XRI/E and VR selection. All pairs have a conservative world-bounds gap above .035m and no collider overlap. Existing 2.5m interaction distance remains unchanged.
+- These stones are fixed presses, not inventory items or XRGrabInteractables. Held size and rune socket alignment do not apply; ingredient grabs and crystal sockets remain unchanged and regression-tested. Answers, item IDs and moonflower home are preserved.
+- Actual desktop-camera close and approximately 2m evidence, commands, test results and HMD limitations: [STAGE14_RESULTS](validation/warehouse/STAGE14_RESULTS.md).

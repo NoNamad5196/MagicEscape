@@ -27,7 +27,16 @@ if ($Tests -or $Method -like "*Warehouse*") {
 }
 $p = Start-Process $editor -ArgumentList $arguments -WindowStyle Hidden -PassThru
 try { $p.WaitForExit() } finally {
-    foreach ($file in $preserved.Keys) { [System.IO.File]::WriteAllBytes((Join-Path (Get-Location) $file), $preserved[$file]) }
+    foreach ($file in $preserved.Keys) {
+        $path = Join-Path (Get-Location) $file
+        # Import workers can retain memory-mapped font files after Editor exits.
+        # Do not rewrite unchanged files; retry changed files until those handles close.
+        if ((Test-Path -LiteralPath $path) -and [Convert]::ToBase64String([IO.File]::ReadAllBytes($path)) -eq [Convert]::ToBase64String($preserved[$file])) { continue }
+        for ($attempt = 0; ; $attempt++) {
+            try { [IO.File]::WriteAllBytes($path, $preserved[$file]); break }
+            catch { if ($attempt -ge 29) { throw }; Start-Sleep -Seconds 1 }
+        }
+    }
 }
 Write-Output "Unity exit=$($p.ExitCode); log=$log"
 Select-String -Path $log -Pattern 'error CS','^[A-Za-z.]*Exception:','Error:' | ForEach-Object { $_.Line }

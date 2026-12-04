@@ -6624,7 +6624,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -18321,8 +18321,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 2, z: 1}
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+  m_Size: {x: 2.4848487, y: 2.6960785, z: 3.1818182}
+  m_Center: {x: -0.00000067819803, y: 0, z: 0.0000008999993}
 --- !u!23 &127265459
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18388,9 +18388,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 127265455}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5196153, y: 1.06, z: -0.29999995}
-  m_LocalScale: {x: 0.22, y: 0.03, z: 0.22}
+  m_LocalRotation: {x: -0, y: -0.06975647, z: -0, w: 0.9975641}
+  m_LocalPosition: {x: -0.48000014, y: 1.06, z: -0.38571432}
+  m_LocalScale: {x: 0.1496, y: 0.03, z: 0.1496}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 252691196}
@@ -18442,7 +18442,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 1113903985}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 127265458}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -40098,7 +40099,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -46202,7 +46203,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -69479,8 +69480,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 2, z: 1}
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+  m_Size: {x: 2.4848487, y: 2.6960785, z: 3.1818182}
+  m_Center: {x: -0.00000079091393, y: 0, z: 0.000000097112036}
 --- !u!23 &302631451
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -69546,9 +69547,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 302631447}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.06, z: 0.6}
-  m_LocalScale: {x: 0.22, y: 0.03, z: 0.22}
+  m_LocalRotation: {x: -0, y: -0.061048545, z: -0, w: 0.99813485}
+  m_LocalPosition: {x: -0.02666676, y: 1.06, z: 0.6142857}
+  m_LocalScale: {x: 0.1496, y: 0.03, z: 0.1496}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1013014893}
@@ -69600,7 +69601,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 1113903985}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 302631450}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -88098,7 +88100,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -152378,7 +152380,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -170731,8 +170733,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 2, z: 1}
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+  m_Size: {x: 2.4848487, y: 2.6960785, z: 3.1818182}
+  m_Center: {x: -0.00000011117138, y: 0, z: 0.0000015898249}
 --- !u!23 &948013281
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -170798,9 +170800,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 948013277}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.000000052453668, y: 1.06, z: -0.6}
-  m_LocalScale: {x: 0.22, y: 0.03, z: 0.22}
+  m_LocalRotation: {x: -0, y: 0.034899496, z: -0, w: 0.99939084}
+  m_LocalPosition: {x: 0.013333201, y: 1.06, z: -0.6428571}
+  m_LocalScale: {x: 0.1496, y: 0.03, z: 0.1496}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 368902789}
@@ -170852,7 +170854,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 1113903985}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 948013280}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -177043,8 +177046,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 2, z: 1}
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+  m_Size: {x: 2.4848487, y: 2.6960785, z: 3.1818182}
+  m_Center: {x: -0.00000031508313, y: 0, z: 0.00000046712998}
 --- !u!23 &1024807434
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -177110,9 +177113,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1024807430}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.51961523, y: 1.06, z: -0.30000004}
-  m_LocalScale: {x: 0.22, y: 0.03, z: 0.22}
+  m_LocalRotation: {x: -0, y: -0.09584575, z: -0, w: 0.9953962}
+  m_LocalPosition: {x: 0.5333333, y: 1.06, z: -0.2571428}
+  m_LocalScale: {x: 0.1496, y: 0.03, z: 0.1496}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1283217222}
@@ -177164,7 +177167,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 1113903985}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 1024807433}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -179692,7 +179696,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -224011,8 +224015,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 2, z: 1}
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+  m_Size: {x: 2.4848487, y: 2.6960785, z: 3.1818182}
+  m_Center: {x: -0.000000041418794, y: 0, z: 0.0000001948601}
 --- !u!23 &1374476985
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -224078,9 +224082,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1374476981}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5196153, y: 1.06, z: 0.29999995}
-  m_LocalScale: {x: 0.22, y: 0.03, z: 0.22}
+  m_LocalRotation: {x: -0, y: 0.104528464, z: -0, w: 0.9945219}
+  m_LocalPosition: {x: -0.56000006, y: 1.06, z: 0.22857143}
+  m_LocalScale: {x: 0.1496, y: 0.03, z: 0.1496}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 653353990}
@@ -224132,7 +224136,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 1113903985}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 1374476984}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -259665,7 +259670,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -315889,8 +315894,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 2, z: 1}
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+  m_Size: {x: 2.4848487, y: 2.6960785, z: 3.1818182}
+  m_Center: {x: 0.000000031163847, y: 0, z: -0.00000019676075}
 --- !u!23 &2014312827
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -315956,9 +315961,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2014312823}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5196153, y: 1.06, z: 0.29999998}
-  m_LocalScale: {x: 0.22, y: 0.03, z: 0.22}
+  m_LocalRotation: {x: -0, y: 0.07845911, z: -0, w: 0.99691737}
+  m_LocalPosition: {x: 0.47999996, y: 1.06, z: 0.35714287}
+  m_LocalScale: {x: 0.1496, y: 0.03, z: 0.1496}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 85667281}
@@ -316010,7 +316015,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 1113903985}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 2014312826}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -320827,7 +320833,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0

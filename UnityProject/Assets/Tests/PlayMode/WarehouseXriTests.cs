@@ -282,7 +282,7 @@ public class WarehouseXriTests
             var label=stone.transform.Find("RuneName_"+stone.Rune).GetComponent<Renderer>();
             Assert.NotNull(label,stone.Rune+" named incision");Assert.True(label.enabled);
             Assert.AreEqual("RuneName_"+stone.Rune,label.sharedMaterial.GetTexture("_BaseMap").name);
-            Assert.That(label.bounds.size.x,Is.EqualTo(.38f).Within(.002f));
+            Assert.That(label.transform.TransformVector(Vector3.right).magnitude,Is.EqualTo(.38f*.68f).Within(.002f));
             var corner=GameObject.Find("ArtB_CornerRune_"+stone.Rune);
             if(corner!=null)Assert.AreSame(label.sharedMaterial,corner.transform.parent.Find("RuneName_"+stone.Rune).GetComponent<Renderer>().sharedMaterial);
         }
@@ -425,6 +425,25 @@ public class WarehouseXriTests
             Assert.Greater(crate.transform.position.z,crate.closedPosition.z+.03f,"Unselected tracked palm contact pushes along the rail");
         }
         finally {InputSystem.RemoveDevice(controller);selector.Apply(false);}
+    }
+    [UnityTest] public IEnumerator Stage14EveryStoneHasIndependentFocusAndEPress()
+    {
+        var altar=Object.FindFirstObjectByType<RunePuzzle>().transform;
+        var puzzle=Object.FindFirstObjectByType<RunePuzzle>();
+        foreach(var stone in Object.FindObjectsByType<RuneStone>(FindObjectsSortMode.None).OrderBy(s=>s.Rune))
+        {
+            ArtTests.View(altar.position+new Vector3(0,0,-1.5f),stone.transform.position);
+            yield return null;yield return null;yield return null;
+            Assert.True(Driver.ray.TryGetCurrent3DRaycastHit(out var hit),stone.name);
+            Assert.AreSame(stone,hit.collider.GetComponentInParent<RuneStone>(),"Independent target from desktop range");
+            var focus=typeof(PlayerInteraction).GetField("_current",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(Scenario.Player);
+            Assert.AreSame(stone,focus,"E prompt and XRI agree");
+            Assert.IsNotEmpty(stone.GetPrompt(Scenario.Player));
+            int beforeProgress=puzzle.Logic.ProgressCount, beforeFail=puzzle.Logic.FailCount;
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.E));yield return null;yield return null;
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return null;yield return null;
+            Assert.True(beforeProgress!=puzzle.Logic.ProgressCount || beforeFail!=puzzle.Logic.FailCount,"E reaches "+stone.Rune);
+        }
     }
     [UnityTest] public IEnumerator AutomaticSelectionFallsBackWithoutHmd()
     {
