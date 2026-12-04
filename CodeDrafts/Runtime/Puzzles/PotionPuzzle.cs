@@ -84,7 +84,11 @@ namespace MagicEscape
             }
 
             PotionInputResult result = Logic.Add(itemId);
-            if (PotionPuzzleLogic.ConsumesItem(result)) inv.Remove(itemId);
+            if (PotionPuzzleLogic.ConsumesItem(result))
+            {
+                GetComponent<WarehouseIngredientDrop>()?.Present(itemId);
+                inv.Remove(itemId);
+            }
             Debug.Log("[PotionPuzzle] " + itemId + " → " + result + " (진행 " + Logic.ProgressCount + ", 실패 " + Logic.FailCount + ")");
 
             switch (result)
