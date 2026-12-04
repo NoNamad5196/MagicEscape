@@ -1,6 +1,8 @@
 from pathlib import Path
 from PIL import Image, ImageDraw
-import math, random
+import math, random, sys
+# Recompose only the chalk atlas without touching unrelated masks or recipe art.
+chalk_only = "--chalk-only" in sys.argv
 out=Path('UnityProject/Assets/Art/Warehouse');out.mkdir(exist_ok=True)
 # Vector-authored monochrome incision masks, one 11px stroke vocabulary.
 def motif(name):
@@ -31,7 +33,8 @@ def motif(name):
    a=math.radians(270-180*i/100);p.append((177+79*math.cos(a),128+79*math.sin(a)))
   p.append(p[0]);line(p)
  return im
-for n in ['Earth','Water','Fire','Light','Wind','Shadow']:motif(n).save(out/('Pictogram_'+n+'.png'))
+if not chalk_only:
+ for n in ['Earth','Water','Fire','Light','Wind','Shadow']:motif(n).save(out/('Pictogram_'+n+'.png'))
 # Stage 9: compose reviewed image-generated textures; never procedurally redraw P1 art.
 # Numbering is separate Unity text, not baked into any generated picture.
 im=Image.new('RGB',(1536,768),(0,0,0))
@@ -46,6 +49,8 @@ for x in (384,768,1152):
  for y in range(130,704,19):
   d.line([(x+(y//19)%2,y),(x,y+12)],fill=(170,170,160),width=6)
 im.save(out/'ChalkScenes.png')
+if chalk_only:
+ sys.exit(0)
 # Reviewed manuscript ingredient study; numbering is deterministic authored ink, not generated text.
 from PIL import ImageFont
 recipe=Image.open(out/'Textures'/'RecipeStudy.png').convert('RGB').resize((1024,640),Image.Resampling.LANCZOS)

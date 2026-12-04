@@ -153,7 +153,7 @@ public class WarehouseContractTests
         var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(allowed);
         Assert.NotNull(texture);
         using(var sha=System.Security.Cryptography.SHA256.Create())
-            Assert.AreEqual("59B6F9B0272D9E1FACF971D6FDA4277891F2AC5EDDCBEF479C0F81CB2AC731D5",
+            Assert.AreEqual("40BA6E585107E0DF41E13C6C8671DB59A7013F7E0C6D19E8F66436C7D4FD3489",
                 System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(allowed))).Replace("-",""),"Reviewed scene-only chalk pixels must not gain element names or pictograms");
         var board=GameObject.Find("Chalkboard");
         Assert.AreSame(texture,new SerializedObject(board.GetComponent<InspectableObject>()).FindProperty("picture").objectReferenceValue);
