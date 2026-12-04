@@ -39,6 +39,12 @@ for n in range(4):
  picture=Image.open(out/'Textures'/f'Chalk_{n+1}.png').convert('RGB')
  picture=picture.resize((360,510),Image.Resampling.LANCZOS)
  im.paste(picture,(12+n*384,160))
+# Three quiet broken chalk rules make the four scene cells explicit, not four floating icons.
+# Authored layout marks only: leave the reviewed generated scenes untouched.
+d=ImageDraw.Draw(im)
+for x in (384,768,1152):
+ for y in range(130,704,19):
+  d.line([(x+(y//19)%2,y),(x,y+12)],fill=(170,170,160),width=6)
 im.save(out/'ChalkScenes.png')
 # Reviewed manuscript ingredient study; numbering is deterministic authored ink, not generated text.
 from PIL import ImageFont
