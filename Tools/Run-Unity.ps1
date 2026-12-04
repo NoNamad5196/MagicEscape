@@ -1,4 +1,4 @@
-﻿param([string]$Name, [string]$Method, [switch]$Tests, [string]$TestFilter, [ValidateSet("PlayMode","EditMode")][string]$TestPlatform = "PlayMode")
+param([string]$Name, [string]$Method, [switch]$Tests, [string]$TestFilter, [ValidateSet("PlayMode","EditMode")][string]$TestPlatform = "PlayMode")
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 $editor = 'C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe'
@@ -12,13 +12,14 @@ $log = Join-Path (Get-Location) "docs/validation/$Name.log"
 $arguments = "-batchmode -projectPath `"$project`" -logFile `"$log`""
 if ($Tests) {
     $result = Join-Path (Get-Location) "docs/validation/$Name.xml"
+    if (Test-Path -LiteralPath $result) { throw "Refusing to overwrite an existing test result: $result" }
     $arguments += " -runTests -testPlatform $TestPlatform -testResults `"$result`""
     if ($TestFilter) { $arguments += " -testFilter `"$TestFilter`"" }
 } else { $arguments += " -quit -executeMethod $Method" }
 # Snapshot before launching Unity as its initial import may also reserialize shared assets / fonts.
 $preserved = @{}
-if ($Tests -or $Method -like "*Warehouse") {
-    git ls-files docs/validation UnityProject/Assets/Fonts UnityProject/Assets/Settings UnityProject/Assets/Prefabs UnityProject/Assets/Data UnityProject/Assets/Art/S10c/Icons UnityProject/Assets/Scenes/Classroom.unity | ForEach-Object {
+if ($Tests -or $Method -like "*Warehouse*") {
+    git ls-files UnityProject/Assets/DefaultVolumeProfile.asset UnityProject/Assets/UniversalRenderPipelineGlobalSettings.asset UnityProject/ProjectSettings/ProjectSettings.asset UnityProject/Assets/XR docs/validation UnityProject/Assets/Fonts UnityProject/Assets/Settings UnityProject/Assets/Prefabs UnityProject/Assets/Data UnityProject/Assets/Art/S10c/Icons UnityProject/Assets/Scenes/Classroom.unity | ForEach-Object {
         if ($_ -notlike 'docs/validation/warehouse/stage13-*' -and $_ -notlike 'UnityProject/Assets/Settings/*Warehouse*' -and $_ -ne 'docs/validation/warehouse/scene-manifest.txt' -and (Test-Path -LiteralPath $_)) {
             $preserved[$_] = [System.IO.File]::ReadAllBytes((Join-Path (Get-Location) $_))
         }
@@ -33,6 +34,8 @@ Select-String -Path $log -Pattern 'error CS','^[A-Za-z.]*Exception:','Error:' | 
 if ($Tests -and (Test-Path $result)) {
     [xml]$xml = Get-Content $result
     $xml.'test-run' | Select-Object result,total,passed,failed,skipped
+    if ($xml.'test-run'.result -ne 'Passed') { exit 1 }
 }
+if ($Tests -and !(Test-Path -LiteralPath $result)) { throw "Unity did not produce test results: $result" }
 exit $p.ExitCode
 
