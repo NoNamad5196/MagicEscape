@@ -40,6 +40,7 @@ public class WarehouseXriTests
     IEnumerator ClickAt(Component target, Vector3 stand)
     {
         var aim=target.transform.position;
+        if(target is ItemPickup pickup && pickup.ItemId==ItemIds.SalamanderScale) aim=target.GetComponent<Collider>().bounds.center;
         if(target is XriClearable clear && clear.kind==ClearingKind.Cloth) aim=clear.GetComponentInChildren<Collider>().bounds.center;
         ArtTests.View(stand, aim); yield return null; yield return null; yield return null;
         // Re-aim from the collision-settled camera, not a pre-depenetration teleport pose.
@@ -75,7 +76,7 @@ public class WarehouseXriTests
         yield return Chest();
         var socket = Object.FindObjectsByType<XriPuzzleSocket>(FindObjectsSortMode.None).First(s => s.cauldron != null);
         string[] ids = PotionPuzzleLogic.DefaultRecipe;
-        Vector3[] stands = { new Vector3(3.15f,0,-1.8f), new Vector3(2.8f,0,-.1f), new Vector3(-2.1f,0,-2.0f) };
+        Vector3[] stands = { new Vector3(3.15f,0,-1.8f), new Vector3(2.8f,0,-.1f), new Vector3(-2.45f,0,-2.3f) };
         for (int i = 0; i < ids.Length; i++)
         {
             yield return Grab(ids[i], stands[i]);
@@ -425,6 +426,46 @@ public class WarehouseXriTests
             Assert.Greater(crate.transform.position.z,crate.closedPosition.z+.03f,"Unselected tracked palm contact pushes along the rail");
         }
         finally {InputSystem.RemoveDevice(controller);selector.Apply(false);}
+    }
+    [UnityTest] public IEnumerator Stage16SmallIngredientsShareExactFocusEAndVrGrab()
+    {
+        yield return Stage10Actions.ClearNew();
+        string[] ids={ItemIds.Moonpetal,ItemIds.SalamanderScale,ItemIds.Toadstool};
+        Vector3[] stands={new Vector3(2.65f,0,-2.1f),new Vector3(2.25f,0,-.35f),new Vector3(2.2f,0,-1.45f)};
+        for(int i=0;i<ids.Length;i++)
+        {
+            var pickup=Scenario.Pickup(ids[i]);var col=pickup.GetComponent<Collider>();
+            ArtTests.View(stands[i],col.bounds.center);yield return null;yield return null;yield return null;
+            var focus=typeof(PlayerInteraction).GetField("_current",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(Scenario.Player);
+            Assert.AreSame(pickup,focus,ids[i]+" fitted E prompt");
+            Assert.True(Driver.ray.TryGetCurrent3DRaycastHit(out var hit));Assert.AreSame(col,hit.collider);
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.E));yield return null;yield return null;
+            InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return null;yield return null;
+            Assert.NotNull(Driver.Held,ids[i]+" E grabs through XRI");Assert.AreEqual(ids[i],Driver.Held.ItemId);
+            Driver.Drop();InventoryManager.Instance.Remove(ids[i]);pickup.Respawn();yield return null;
+        }
+        var selector=Object.FindFirstObjectByType<RigSelector>();selector.Apply(true);
+        var controller=InputSystem.AddDevice<UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation.XRSimulatedController>();
+        InputSystem.SetDeviceUsage(controller,UnityEngine.InputSystem.CommonUsages.RightHand);
+        var origin=selector.vrRig.transform;var driver=Object.FindFirstObjectByType<VrXriDriver>();
+        try
+        {
+            foreach(string id in ids)
+            {
+                var pickup=Scenario.Pickup(id);var centre=pickup.GetComponent<Collider>().bounds.center;
+                Vector3 position=centre+new Vector3(-.6f,.5f,.4f);
+                var state=new UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation.XRSimulatedControllerState {
+                    isTracked=true,trackingState=3,devicePosition=origin.InverseTransformPoint(position),
+                    deviceRotation=Quaternion.Inverse(origin.rotation)*Quaternion.LookRotation(centre-position)};
+                InputSystem.QueueStateEvent(controller,state);yield return null;yield return null;yield return null;
+                InputSystem.QueueStateEvent(controller,state.WithButton(UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation.ControllerButton.GripButton));
+                yield return null;yield return null;yield return null;
+                Assert.True(driver.right.hasSelection,id+" fitted VR ray grip");Assert.AreSame(pickup.GetComponent<XRGrabInteractable>(),driver.right.interactablesSelected[0]);
+                InputSystem.QueueStateEvent(controller,state);yield return null;yield return null;yield return null;
+                InventoryManager.Instance.Remove(id);pickup.Respawn();yield return null;
+            }
+        }
+        finally{InputSystem.RemoveDevice(controller);selector.Apply(false);}
     }
     [UnityTest] public IEnumerator Stage14EveryStoneHasIndependentFocusAndEPress()
     {

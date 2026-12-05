@@ -50,6 +50,24 @@ namespace MagicEscape.EditorTools
    }
    return IngredientMesh("WarehouseLilyPetal",v,t);
   }
+  // A continuous convex shell, not a leaf fan or a tessellated sheet. The outline
+  // has a broad rounded toe, tucked shoulders and a narrow attachment end.
+  static Mesh RoundedHornScale(string name,float inset)
+  {
+   var v=new List<Vector3>{new Vector3(0,.012f,0)};var t=new List<int>();
+   const int segments=40;
+   for(int i=0;i<segments;i++)
+   {
+    float a=i*2*Mathf.PI/segments;
+    float z=Mathf.Cos(a)*.047f;
+    float width=.033f*(.82f+.18f*Mathf.Cos(a));
+    v.Add(new Vector3(Mathf.Sin(a)*width*inset,(.002f+.003f*Mathf.Cos(a))*inset,z*inset));
+   }
+   // Closed underside gives each shed scale thickness even when viewed edge-on.
+   v.Add(new Vector3(0,-.002f,0));int bottom=v.Count-1;
+   for(int i=1;i<=segments;i++){int next=i==segments?1:i+1;t.AddRange(new[]{0,i,next,bottom,next,i});}
+   return IngredientMesh(name,v,t);
+  }
   static void ConfigureWarehouseIngredients()
   {
    var ivory=IngredientMaterial("Ivory",new Color(.78f,.76f,.64f));
@@ -58,16 +76,15 @@ namespace MagicEscape.EditorTools
    white.SetFloat("_Cull",0);green.SetFloat("_Cull",0);EditorUtility.SetDirty(white);EditorUtility.SetDirty(green);
    var gold=IngredientMaterial("Pollen",new Color(.40f,.29f,.10f));
    var red=IngredientMaterial("Cap",new Color(.40f,.065f,.035f));
-   var amber=IngredientMaterial("Scale",new Color(.24f,.065f,.02f),.23f);
-   var scaleDark=IngredientMaterial("ScaleEdge",new Color(.13f,.03f,.013f));
+   var amber=IngredientMaterial("Scale",new Color(.49f,.205f,.065f),.32f);
+   var scaleRim=IngredientMaterial("ScaleEdge",new Color(.72f,.40f,.16f),.3f);
    var glass=IngredientMaterial("Glass",new Color(.40f,.55f,.56f,.23f),.88f);
    glass.SetFloat("_Surface",1);glass.SetFloat("_SrcBlend",5);glass.SetFloat("_DstBlend",10);glass.SetFloat("_ZWrite",0);glass.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");glass.renderQueue=3000;EditorUtility.SetDirty(glass);
    var dust=IngredientMaterial("StarDust",new Color(.38f,.47f,.56f),.35f);
    var star=IngredientMaterial("Star",new Color(.85f,.82f,.63f),.45f);star.EnableKeyword("_EMISSION");star.SetColor("_EmissionColor",new Color(.5f,.48f,.35f));EditorUtility.SetDirty(star);
    Mesh petal=LilyPetal();
-   var sv=new List<Vector3>{new Vector3(0,.009f,0),new Vector3(-.024f,0,-.025f),new Vector3(.024f,0,-.025f),new Vector3(.026f,0,0),new Vector3(.018f,0,.021f),new Vector3(0,0,.036f),new Vector3(-.018f,0,.021f),new Vector3(-.026f,0,0)};
-   var st=new List<int>();for(int i=1;i<=7;i++)st.AddRange(new[]{0,i==7?1:i+1,i});
-   var scaleMesh=IngredientMesh("WarehouseHornScale",sv,st);
+   var scaleMesh=RoundedHornScale("WarehouseHornScale",1f);
+   var scaleInset=RoundedHornScale("WarehouseHornScaleInset",.87f);
    var jar=TurnedIngredient("WarehouseDustJar",new[]{new Vector2(0,-.19f),new Vector2(.067f,-.19f),new Vector2(.078f,-.17f),new Vector2(.078f,-.055f),new Vector2(.042f,-.02f),new Vector2(.039f,.035f),new Vector2(.050f,.04f),new Vector2(.050f,.052f),new Vector2(.036f,.052f),new Vector2(.032f,.035f),new Vector2(.034f,-.02f),new Vector2(.068f,-.06f),new Vector2(.067f,-.17f),new Vector2(0,-.18f)});
    var cap=TurnedIngredient("WarehouseToadstoolCap",new[]{new Vector2(0,.067f),new Vector2(.025f,.067f),new Vector2(.08f,.055f),new Vector2(.13f,.018f),new Vector2(.14f,.004f),new Vector2(.125f,-.004f),new Vector2(.065f,.005f),new Vector2(0,.018f)});
    for(int index=0;index<4;index++)
@@ -90,14 +107,13 @@ namespace MagicEscape.EditorTools
     }
     else if(index==1)
     {
-     for(int j=0;j<3;j++)
+     for(int j=0;j<4;j++)
      {
-      var plate=new GameObject("OverlappingScalePlate_"+j).transform;plate.SetParent(model,false);plate.localPosition=new Vector3((j-1)*.055f,-.075f+j*.012f,(j%2)*.045f);plate.localRotation=Quaternion.Euler(-8+j*7,-25+j*32,9-j*8);
-      for(int row=0;row<5;row++)for(int col=0;col<4;col++)
-      {
-       float x=(col-1.5f)*.037f+(row%2)*.012f,z=(row-2)*.038f;
-       IngredientPart("HornScale",plate,scaleMesh,((row+col+j)%3==0)?scaleDark:amber,new Vector3(x,.009f+row*.0015f,z),Quaternion.Euler(-13,0,0));
-      }
+      var plate=new GameObject("ShedScale_"+j).transform;plate.SetParent(model,false);
+      plate.localPosition=new Vector3((j%2-.5f)*.045f,-.065f+j*.009f,(j/2-.5f)*.042f);
+      plate.localRotation=Quaternion.Euler(-8+j*4,-22+j*24,4-j*3);
+      IngredientPart("BrightHornRim",plate,scaleMesh,scaleRim,Vector3.zero,Quaternion.identity);
+      IngredientPart("ConvexAmberFace",plate,scaleInset,amber,Vector3.up*.0018f,Quaternion.identity);
      }
     }
     else if(index==2)
@@ -117,7 +133,10 @@ namespace MagicEscape.EditorTools
      for(int i=0;i<15;i++)
      {float a=i*2.39996f,r=.025f+.09f*(i%5)/5f;float y=.075f-.048f*(r/.13f)*(r/.13f);IngredientPrimitive("IvoryWart",model,PrimitiveType.Sphere,new Vector3(Mathf.Cos(a)*r,y,Mathf.Sin(a)*r),new Vector3(.017f+(i%3)*.004f,.008f,.014f),ivory);}
     }
-    if(index==1)model.localPosition+=Vector3.right*.045f;
+    // Keep item origins (especially the window flower) fixed. Every presentation
+    // clones this scaled model; never resize only the world pickup or held mesh.
+    if(index==0)model.localScale=Vector3.one*.55f;
+    if(index==3)model.localScale=Vector3.one*.45f;
     // Tight, shared desktop/VR grab volume authored from all visible model parts.
     var rs=model.GetComponentsInChildren<Renderer>();var bounds=rs[0].bounds;foreach(var r in rs)bounds.Encapsulate(r.bounds);
     foreach(var c in root.GetComponents<Collider>())Object.DestroyImmediate(c);
@@ -127,16 +146,16 @@ namespace MagicEscape.EditorTools
     // Warehouse-only catalog: do not alter historical Classroom data/icons.
     string dataPath="Assets/Data/Warehouse_"+item.ItemId+".asset";var data=AssetDatabase.LoadAssetAtPath<ItemData>(dataPath);
     if(data==null){data=Object.Instantiate(item.Item);AssetDatabase.CreateAsset(data,dataPath);}else if(data!=item.Item)EditorUtility.CopySerialized(item.Item,data);
-    data.icon=BakeWarehouseIngredientIcon(model,item.ItemId,bounds);EditorUtility.SetDirty(data);Set(item,"item",data);
+    data.icon=BakeWarehouseIngredientIcon(model,item.ItemId);EditorUtility.SetDirty(data);Set(item,"item",data);
    }
    var catalog=ItemKeys.Select(id=>Object.FindObjectsByType<ItemPickup>(FindObjectsInactive.Include,FindObjectsSortMode.None).First(p=>p.ItemId==id).Item).ToArray();
    Set(SceneComponent<InventoryManager>(),"itemCatalog",catalog);
   }
-  static Sprite BakeWarehouseIngredientIcon(Transform model,string id,Bounds bounds)
+  static Sprite BakeWarehouseIngredientIcon(Transform model,string id)
   {
    string path="Assets/Art/Warehouse/Icon_"+id+".png";
    var copy=Object.Instantiate(model.gameObject);copy.transform.position+=new Vector3(100,100,100);foreach(var t in copy.GetComponentsInChildren<Transform>())t.gameObject.layer=30;
-   var cam=new GameObject("WarehouseIconCamera").AddComponent<Camera>();cam.enabled=false;cam.orthographic=true;cam.orthographicSize=Mathf.Max(bounds.size.x,bounds.size.y,bounds.size.z)*.73f;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=Color.clear;cam.cullingMask=1<<30;
+   var cam=new GameObject("WarehouseIconCamera").AddComponent<Camera>();cam.enabled=false;cam.orthographic=true;cam.orthographicSize=.25f;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=Color.clear;cam.cullingMask=1<<30;
    var cr=copy.GetComponentsInChildren<Renderer>();var cb=cr[0].bounds;foreach(var r in cr)cb.Encapsulate(r.bounds);var centre=cb.center;cam.nearClipPlane=.01f;cam.farClipPlane=10;cam.aspect=1;cam.transform.position=centre+new Vector3(.7f,.6f,-1);cam.transform.LookAt(centre);
    var key=new GameObject("WarehouseIconKey").AddComponent<Light>();key.type=LightType.Directional;key.intensity=2.2f;key.transform.rotation=Quaternion.Euler(35,-35,0);key.cullingMask=1<<30;
    var rt=RenderTexture.GetTemporary(256,256,24,RenderTextureFormat.ARGB32);var previous=RenderTexture.active;bool fog=RenderSettings.fog;RenderSettings.fog=false;

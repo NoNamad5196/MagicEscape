@@ -107,7 +107,7 @@ namespace MagicEscape.EditorTools
    EditorSceneManager.OpenScene("Assets/Scenes/Warehouse.unity");
    var lines=ScanAllStates();
    string suffix=Environment.GetEnvironmentVariable("STAGE15_AUDIT_SUFFIX")??"before";
-   File.WriteAllLines("../docs/validation/warehouse/stage15-overlaps-"+suffix+".txt",new[]{"Mesh renderer AABB penetration > 25mm on all axes; home, individually cleared and all-cleared endpoints; exact Z-rail swept bounds", "Issues: "+lines.Count}.Concat(lines));
+   File.WriteAllLines("../docs/validation/warehouse/"+(Environment.GetEnvironmentVariable("WAREHOUSE_CAPTURE_PREFIX")??"stage15-")+"overlaps-"+suffix+".txt",new[]{"Mesh renderer AABB penetration > 25mm on all axes; home, individually cleared and all-cleared endpoints; exact Z-rail swept bounds", "Issues: "+lines.Count}.Concat(lines));
    Debug.Log("STAGE15_OVERLAPS "+suffix+"="+lines.Count);
   }
  }

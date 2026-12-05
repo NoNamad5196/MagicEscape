@@ -36,7 +36,7 @@ public class WarehouseStage15Tests
    foreach(var mf in model.GetComponentsInChildren<MeshFilter>())Assert.Greater(mf.sharedMesh.vertexCount,2,mf.name+" must have real geometry");
    var pixels=new Texture2D(2,2);pixels.LoadImage(System.IO.File.ReadAllBytes(AssetDatabase.GetAssetPath(item.Item.icon)));
    Assert.Greater(pixels.GetPixels32().Count(c=>c.a>16),1500,item.ItemId+" icon must show the actual model");Object.DestroyImmediate(pixels);
-   Assert.Greater(b.size.magnitude,.24f,item.ItemId+" visible silhouette");
+   Assert.Greater(b.size.magnitude,.12f,item.ItemId+" visible silhouette");
    var grab=item.GetComponent<XRGrabInteractable>();Assert.AreEqual(1,grab.colliders.Count);var col=(BoxCollider)grab.colliders[0];
    Assert.That(Vector3.Distance(col.bounds.center,b.center),Is.LessThan(.002f));Assert.That(Vector3.Distance(col.bounds.size,b.size),Is.LessThan(.025f));
    Assert.That(AssetDatabase.GetAssetPath(item.Item),Does.Contain("Warehouse_"));Assert.That(AssetDatabase.GetAssetPath(item.Item.icon),Does.Contain("Art/Warehouse/Icon_"));

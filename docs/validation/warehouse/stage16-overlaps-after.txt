@@ -1,0 +1,2 @@
+Mesh renderer AABB penetration > 25mm on all axes; home, individually cleared and all-cleared endpoints; exact Z-rail swept bounds
+Issues: 0
