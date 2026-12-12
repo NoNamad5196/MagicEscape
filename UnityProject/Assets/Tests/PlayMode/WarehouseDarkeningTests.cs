@@ -51,7 +51,7 @@ public class WarehouseDarkeningTests
         .Where(l=>l!=null&&l.enabled).Sum(l=>l.intensity)+Object.FindFirstObjectByType<RoomPresentation>().roomFill.intensity;
     void Guides(WarehouseDarkening d)
     {
-        Assert.AreEqual(13,d.localLights.Length);
+        Assert.AreEqual(14,d.localLights.Length);
         Assert.True(d.localLights.Take(6).All(l=>l.enabled && l.intensity>.1f));
         foreach(var b in Object.FindObjectsByType<WarehouseItemBeacon>(FindObjectsSortMode.None))
             if(b.pickup.IsAvailable)Assert.True(b.source.enabled && b.source.intensity>.1f,b.pickup.ItemId);

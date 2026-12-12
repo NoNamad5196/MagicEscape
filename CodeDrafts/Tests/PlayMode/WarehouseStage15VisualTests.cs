@@ -34,11 +34,11 @@ public class WarehouseStage15VisualTests
   yield return Load();
   var board=GameObject.Find("Chalkboard").transform.position;
   float fov=Camera.main.fieldOfView;Camera.main.fieldOfView=38;
-  ArtTests.View(new Vector3(board.x+2f,0,board.z),board);
+  ArtTests.View(new Vector3(board.x,0,board.z-2f),board);
   yield return WarehouseDarkeningTests.Capture(CaptureName("stage15-chalk"));Camera.main.fieldOfView=fov;
   float vertical=Scenario.Player.GetComponent<PlayerController>().CameraPivot.position.y-board.y;
   float horizontal=Mathf.Sqrt(4f-vertical*vertical);
-  ArtTests.View(new Vector3(board.x+horizontal,0,board.z),board);
+  ArtTests.View(new Vector3(board.x,0,board.z-horizontal),board);
   Assert.That(Vector3.Distance(Camera.main.transform.position,board),Is.EqualTo(2f).Within(.02f));
   yield return WarehouseDarkeningTests.Capture(CaptureName("stage15-chalk-two-metres"));
  }

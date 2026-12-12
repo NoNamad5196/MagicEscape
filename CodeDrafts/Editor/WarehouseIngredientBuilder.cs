@@ -79,9 +79,9 @@ namespace MagicEscape.EditorTools
    var amber=IngredientMaterial("Scale",new Color(.49f,.205f,.065f),.32f);
    var scaleRim=IngredientMaterial("ScaleEdge",new Color(.72f,.40f,.16f),.3f);
    var glass=IngredientMaterial("Glass",new Color(.40f,.55f,.56f,.23f),.88f);
-   glass.SetFloat("_Surface",1);glass.SetFloat("_SrcBlend",5);glass.SetFloat("_DstBlend",10);glass.SetFloat("_ZWrite",0);glass.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");glass.renderQueue=3000;EditorUtility.SetDirty(glass);
+   glass.SetFloat("_Surface",1);glass.SetFloat("_SrcBlend",(float)UnityEngine.Rendering.BlendMode.SrcAlpha);glass.EnableKeyword("_ALPHAPREMULTIPLY_ON");glass.SetFloat("_DstBlend",10);glass.SetFloat("_ZWrite",0);glass.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");glass.renderQueue=3000;EditorUtility.SetDirty(glass);
    var dust=IngredientMaterial("StarDust",new Color(.38f,.47f,.56f),.35f);
-   var star=IngredientMaterial("Star",new Color(.85f,.82f,.63f),.45f);star.EnableKeyword("_EMISSION");star.SetColor("_EmissionColor",new Color(.5f,.48f,.35f));EditorUtility.SetDirty(star);
+   var star=IngredientMaterial("Star",new Color(.85f,.82f,.63f),.45f);star.EnableKeyword("_EMISSION");star.SetColor("_EmissionColor",new Color(.5f,.48f,.35f));star.globalIlluminationFlags=MaterialGlobalIlluminationFlags.BakedEmissive;EditorUtility.SetDirty(star);
    Mesh petal=LilyPetal();
    var scaleMesh=RoundedHornScale("WarehouseHornScale",1f);
    var scaleInset=RoundedHornScale("WarehouseHornScaleInset",.87f);
@@ -148,6 +148,8 @@ namespace MagicEscape.EditorTools
     if(data==null){data=Object.Instantiate(item.Item);AssetDatabase.CreateAsset(data,dataPath);}else if(data!=item.Item)EditorUtility.CopySerialized(item.Item,data);
     data.icon=BakeWarehouseIngredientIcon(model,item.ItemId);EditorUtility.SetDirty(data);Set(item,"item",data);
    }
+   // Preserve the original icon bake above, then restore premultiplied glass for the scene.
+   glass.SetFloat("_SrcBlend",(float)UnityEngine.Rendering.BlendMode.One);EditorUtility.SetDirty(glass);
    var catalog=ItemKeys.Select(id=>Object.FindObjectsByType<ItemPickup>(FindObjectsInactive.Include,FindObjectsSortMode.None).First(p=>p.ItemId==id).Item).ToArray();
    Set(SceneComponent<InventoryManager>(),"itemCatalog",catalog.Append(NotebookData()).ToArray());
   }

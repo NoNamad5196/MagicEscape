@@ -33,7 +33,7 @@ public class WarehouseStage12Tests
   var dark=Object.FindFirstObjectByType<WarehouseDarkening>();
   CollectionAssert.Contains(dark.backgroundLights,GameObject.Find("WarehouseMoonBounce").GetComponent<Light>());
   CollectionAssert.Contains(dark.backgroundLights,moon);CollectionAssert.DoesNotContain(dark.localLights,moon);
-  Assert.Greater(moon.color.b,moon.color.r);Assert.AreEqual(13,dark.localLights.Length);
+  Assert.Greater(moon.color.b,moon.color.r);Assert.AreEqual(14,dark.localLights.Length);
  }
  [Test] public void SuccessNarrationIsNotEmittedAndPromptUsesCoreIngredientMembership()
  {

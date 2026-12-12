@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using Object = UnityEngine.Object;
-public class WarehouseXriTests
+public partial class WarehouseXriTests
 {
     Mouse mouse; Keyboard keyboard;
     InputSettings.EditorInputBehaviorInPlayMode editorInput;
@@ -204,7 +204,7 @@ public class WarehouseXriTests
     [UnityTest] public IEnumerator SceneChalkAndFailureOnlyHintsHaveNoAlternateAnswerRoute()
     {
         var board=GameObject.Find("Chalkboard").GetComponent<InspectableObject>();
-        ArtTests.View(new Vector3(-3.15f,0,-2.8f),board.transform.position);
+        ArtTests.View(new Vector3(-2.45f,0,2.15f),board.transform.position);
         yield return null;yield return null;yield return null;
         ArtTests.View(Scenario.Player.transform.position,board.transform.position);
         yield return null;yield return null;

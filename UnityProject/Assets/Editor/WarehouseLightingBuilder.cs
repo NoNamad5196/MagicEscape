@@ -23,7 +23,7 @@ namespace MagicEscape.EditorTools
             d.brewLiquid=Find("Liquid").GetComponent<Renderer>();
             var lights=new List<Light>(p.candles);
             var flames=new List<Renderer>(p.candleFlames.Take(p.candles.Length));
-            foreach(var f in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None).Where(r=>r.name=="SconceFlame").OrderBy(r=>r.transform.position.z))
+            foreach(var f in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None).Where(r=>r.name=="SconceFlame").OrderBy(r=>r.transform.position.z).ThenBy(r=>r.transform.position.x))
             {
                 var l=new GameObject("WarehouseSconceLight").AddComponent<Light>();
                 l.transform.SetParent(f.transform.parent,true);l.transform.position=f.transform.position;

@@ -98,7 +98,7 @@ namespace MagicEscape.EditorTools
             var recipe=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Warehouse/PictureRecipe.png");
             Set(Find("RecipeBook").GetComponent<InspectableObject>(),"picture",recipe);
             var recipeMat=ArtMaterial("WarehouseRecipe",Color.white);recipeMat.mainTexture=recipe;
-            recipeMat.SetTexture("_EmissionMap",recipe);recipeMat.SetColor("_EmissionColor",Color.white*.28f);EditorUtility.SetDirty(recipeMat);
+            recipeMat.SetTexture("_EmissionMap",recipe);recipeMat.SetColor("_EmissionColor",Color.white*.28f);recipeMat.globalIlluminationFlags=MaterialGlobalIlluminationFlags.BakedEmissive;EditorUtility.SetDirty(recipeMat);
             Find("OpenPictureRecipe").GetComponent<Renderer>().sharedMaterial=recipeMat;
             var wood=AssetDatabase.LoadAssetAtPath<Material>("Assets/Settings/Art_S10b_Timber.mat");
             // Supported raised chest: the gate and hinge travel together, respawn home is authored here.
