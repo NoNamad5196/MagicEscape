@@ -37,9 +37,9 @@ public class WarehouseXriTests
         InputSystem.settings.editorInputBehaviorInPlayMode = editorInput; InputSystem.settings.backgroundBehavior = background;
         Time.timeScale = 1; yield return null;
     }
-    IEnumerator ClickAt(Component target, Vector3 stand)
+    IEnumerator ClickAt(Component target, Vector3 stand, Vector3? point = null, bool useE = false)
     {
-        var aim=target.transform.position;
+        var aim=point ?? target.transform.position;
         if(target is ItemPickup pickup && pickup.ItemId==ItemIds.SalamanderScale) aim=target.GetComponent<Collider>().bounds.center;
         if(target is XriClearable clear && clear.kind==ClearingKind.Cloth) aim=clear.GetComponentInChildren<Collider>().bounds.center;
         ArtTests.View(stand, aim); yield return null; yield return null; yield return null;
@@ -48,6 +48,12 @@ public class WarehouseXriTests
         Assert.True(Driver.ray.TryGetCurrent3DRaycastHit(out var hit), target.name + " ray hit");
         Assert.True(hit.collider.transform.IsChildOf(target.transform) || hit.collider.transform == target.transform,
             target.name + " occluded by " + hit.collider.name + " at " + hit.point);
+        if (useE)
+        {
+            yield return Tap(Key.E);
+            yield return null;
+            yield break;
+        }
         InputSystem.QueueStateEvent(mouse, new MouseState().WithButton(MouseButton.Left)); yield return null; yield return null;
         InputSystem.QueueStateEvent(mouse, new MouseState()); yield return null; yield return null; yield return null;
     }
@@ -313,6 +319,132 @@ public class WarehouseXriTests
         yield return new WaitForSecondsRealtime(1);
     }
 
+    IEnumerator Slot(Key key, string expected)
+    {
+        yield return Tap(key);
+        AssertHand(expected);
+    }
+    IEnumerator Tap(Key key)
+    {
+        InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
+        yield return null; yield return null;
+        InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+        yield return null; yield return null;
+    }
+    IEnumerator MouseInput(MouseState state)
+    {
+        InputSystem.QueueStateEvent(mouse, state);
+        yield return null; yield return null;
+        InputSystem.QueueStateEvent(mouse, new MouseState());
+        yield return null; yield return null;
+    }
+    void AssertHand(string expected)
+    {
+        Assert.AreEqual(expected, InventoryManager.Instance.SelectedItemId, "hotbar");
+        Assert.AreEqual(expected, Driver.Held?.ItemId, "desktop XRI hand");
+        Assert.AreEqual(expected != null, Driver.ray.hasSelection);
+    }
+    IEnumerator Uncover(string name, Vector3 stand, Vector3? aim = null)
+    {
+        var prop = GameObject.Find(name).transform;
+        yield return ClickAt(prop, stand, aim ?? prop.GetComponentInChildren<Collider>().bounds.center);
+        if (prop.GetComponent<XriLooseProp>() != null)
+        {
+            Assert.True(Driver.ray.hasSelection, name);
+            yield return MouseInput(new MouseState().WithButton(MouseButton.Right));
+        }
+        yield return new WaitForSeconds(.85f);
+        Assert.False(Driver.ray.hasSelection, name);
+    }
+    [UnityTest] public IEnumerator Stage17SlotsThroughEnding()
+    {
+        var plaque = GameObject.Find("ArtB_PictureFrame_II").transform.Find("ArtB_RomanPlaque");
+        ArtTests.View(new Vector3(-3.15f,0,plaque.position.z), plaque.position);
+        yield return CaptureClearing("stage17-plaque");
+        yield return Tap(Key.Escape);
+        yield return CaptureClearing("stage17-pause");
+        yield return Tap(Key.Escape);
+        yield return Runes();
+
+        var chestStand = new Vector3(-2.1f,0,-2.0f);
+        yield return Uncover("ChestLidHinge", chestStand, new Vector3(-3.25f,1.21f,-2.3f));
+        yield return Uncover("DustPackingRoll", chestStand);
+        foreach (string name in new[]{"ScaleBookStack","ToadstoolBarrelLid"})
+            yield return Uncover(name, new Vector3(2.2f,0,GameObject.Find(name).transform.position.z-.25f));
+
+        var inv = InventoryManager.Instance;
+        var scale = Scenario.Pickup(ItemIds.SalamanderScale);
+        var scaleStand = new Vector3(2.25f,0,-.35f);
+        yield return ClickAt(scale, scaleStand, useE:true);
+        AssertHand(ItemIds.SalamanderScale);
+        yield return Slot(Key.Digit8, null);
+        Assert.AreEqual(7, inv.Model.SelectedIndex);
+        Assert.False(scale.gameObject.activeSelf);
+        yield return MouseInput(new MouseState { scroll = Vector2.down * 120 });
+        AssertHand(ItemIds.SalamanderScale);
+        yield return MouseInput(new MouseState().WithButton(MouseButton.Right));
+        Assert.IsNull(Driver.Held);
+        Assert.True(scale.IsAvailable);
+        yield return ClickAt(scale, scaleStand);
+        AssertHand(ItemIds.SalamanderScale);
+        Assert.AreEqual(1, inv.Model.Count);
+
+        // A second pickup stows the first. Wheel up swaps back, not just the frame.
+        yield return ClickAt(Scenario.Pickup(ItemIds.Moonpetal), new Vector3(3.15f,0,-1.8f));
+        AssertHand(ItemIds.Moonpetal);
+        yield return MouseInput(new MouseState { scroll = Vector2.up * 120 });
+        AssertHand(ItemIds.SalamanderScale);
+        yield return new WaitForSeconds(.3f);
+        Assert.Less(Vector3.Distance(Driver.Held.transform.position, Driver.ray.attachTransform.position), .2f);
+        yield return CaptureClearing("stage17-slot-before");
+        yield return Slot(Key.Digit2, ItemIds.Moonpetal);
+        yield return new WaitForSeconds(.3f);
+        Assert.Less(Vector3.Distance(Driver.Held.transform.position, Driver.ray.attachTransform.position), .2f);
+        yield return CaptureClearing("stage17-slot-after");
+        yield return ClickAt(Scenario.Pickup(ItemIds.CrystalDust), new Vector3(-2.45f,0,-2.3f));
+        AssertHand(ItemIds.CrystalDust);
+        yield return Slot(Key.Digit1, ItemIds.SalamanderScale);
+        yield return ClickAt(Scenario.Pickup(ItemIds.Toadstool), new Vector3(2.25f,0,-1.5f));
+        AssertHand(ItemIds.Toadstool);
+        Assert.AreEqual(4, inv.Model.Count);
+        yield return MouseInput(new MouseState { scroll = Vector2.up * 120 });
+        AssertHand(ItemIds.CrystalDust);
+
+        var socket = Object.FindObjectsByType<XriPuzzleSocket>(FindObjectsSortMode.None).Single(x => x.cauldron != null);
+        Key[] keys = { Key.Digit2, Key.Digit1, Key.Digit1 };
+        for (int i=0; i<keys.Length; i++)
+        {
+            string id = PotionPuzzleLogic.DefaultRecipe[i];
+            yield return Slot(keys[i], id);
+            yield return ClickAt(socket, new Vector3(2.65f,0,-.5f), useE:i==1);
+            Assert.IsNull(Driver.Held);
+            Assert.False(inv.Contains(id));
+            Assert.AreEqual(0, socket.cauldron.Logic.FailCount);
+        }
+        yield return new WaitForSeconds(1);
+        Assert.AreEqual(PuzzleState.Solved, GameManager.Instance.Progression.GetState(PuzzleId.Potion));
+        Assert.True(inv.Contains(ItemIds.Toadstool));
+        yield return Slot(Key.Digit2, ItemIds.PotionRevelation);
+        yield return ClickAt(Object.FindFirstObjectByType<SealInscription>(), new Vector3(2.1f,0,1), useE:true);
+        yield return ClickAt(Scenario.Pickup(ItemIds.CrystalSapphire), new Vector3(-.8f,0,-1.4f));
+        AssertHand(ItemIds.CrystalSapphire);
+        var sockets = Object.FindObjectsByType<XriPuzzleSocket>(FindObjectsSortMode.None).Where(x => x.crystalSocket != null).ToArray();
+        foreach (var side in new[]{SocketSide.Left, SocketSide.Right})
+        {
+            if (side == SocketSide.Right) yield return Slot(Key.Digit2, ItemIds.CrystalRuby);
+            var target = sockets.Single(x => x.crystalSocket.Side == side);
+            yield return ClickAt(target, new Vector3(target.transform.position.x,0,1));
+        }
+        Assert.AreEqual(SealStage.ReadyToRelease, Object.FindFirstObjectByType<SealPuzzle>().Stage);
+        yield return ClickAt(Object.FindFirstObjectByType<SealCore>(), new Vector3(2.1f,0,1));
+        yield return new WaitForSeconds(3.8f);
+        Assert.True(Object.FindFirstObjectByType<DoorController>().PassageReady);
+        yield return WalkOut();
+        yield return new WaitForSecondsRealtime(3);
+        Assert.Greater(Object.FindFirstObjectByType<RoomPresentation>().clearGroup.alpha,.9f);
+        yield return CaptureClearing("stage17-ending");
+    }
+
     [UnityTest] public IEnumerator DesktopRunePressUsesXri() { yield return Runes(); Assert.AreEqual(2, Object.FindFirstObjectByType<RoomPresentation>().LitSealCount); }
     [UnityTest] public IEnumerator DesktopGrabIngredientsIntoCauldronSocket() { yield return Scenario.Rune(); yield return Brew(); }
     [UnityTest] public IEnumerator DesktopCrystalLeftAndRightSockets() { yield return Scenario.Rune(); yield return Chest(); yield return Scenario.Potion(); yield return Seal(); }
@@ -325,6 +457,10 @@ public class WarehouseXriTests
         yield return new WaitForSeconds(3.8f);
         Assert.AreEqual(0, p.LitSealCount); Assert.True(Object.FindFirstObjectByType<DoorController>().PassageReady);
         Assert.Less(RenderSettings.ambientLight.grayscale, ambient.grayscale, "Stage 4 darkening enabled");
+        yield return WalkOut();
+    }
+    IEnumerator WalkOut()
+    {
         // W-only collision-tested exit, not a direct completion call.
         ArtTests.View(new Vector3(0,0,1.8f), new Vector3(0,1.6f,5));
         float elapsed = 0;

@@ -20,6 +20,7 @@ public class WarehouseStage11Tests
             string required=korean+constants+text.text;
             string absent=new string(required.Where(c=>!char.IsControl(c)&&!text.font.HasCharacter(c,false,false)).Distinct().ToArray());
             Assert.IsEmpty(absent,text.name+" missing UI glyphs without runtime additions/fallback");
+            Assert.That(text.font.name, Does.StartWith("NotoSansKR"), text.name);
             Assert.AreEqual(AtlasPopulationMode.Static,text.font.atlasPopulationMode);
         }
     }

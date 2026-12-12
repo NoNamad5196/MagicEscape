@@ -55,14 +55,17 @@ if chalk_only:
 from PIL import ImageFont
 recipe=Image.open(out/'Textures'/'RecipeStudy.png').convert('RGB').resize((1024,640),Image.Resampling.LANCZOS)
 rd=ImageDraw.Draw(recipe)
-font=ImageFont.truetype('UnityProject/Assets/Fonts/GowunBatang-Regular.ttf',42)
+font=ImageFont.truetype('UnityProject/Assets/Fonts/NotoSansKR.ttf',42)
+font.set_variation_by_axes([500])
 for x,caption in [(171,'I'),(512,'II'),(853,'III')]:
  rd.text((x,40),caption,font=font,fill=(65,58,44),anchor='mm')
 recipe.save(out/'PictureRecipe.png')
 # Warehouse-only name masks keep historical Classroom textures byte-identical.
 from PIL import ImageFont
-font=ImageFont.truetype('UnityProject/Assets/Fonts/GowunBatang-Regular.ttf',112)
+font=ImageFont.truetype('UnityProject/Assets/Fonts/NotoSansKR.ttf',108)
+font.set_variation_by_axes([600])
 for rune,name in [('Earth','대지'),('Water','물'),('Fire','불'),('Wind','바람'),('Light','빛'),('Shadow','달')]:
  im=Image.new('RGB',(384,128),(2,2,2));d=ImageDraw.Draw(im)
- d.text((192,64),name,font=font,fill='white',anchor='mm',stroke_width=2)
+ left,top,right,bottom=font.getbbox(name)
+ d.text((192-(left+right)//2,64-(top+bottom)//2),name,font=font,fill='white')
  im.save(out/('RuneName_'+rune+'.png'))

@@ -77,6 +77,9 @@ namespace MagicEscape
             if (inv == null) return;
             if (_input.SlotPressed >= 0) inv.Select(_input.SlotPressed);
             else if (_input.Scroll != 0) inv.SelectNext(-_input.Scroll); // 휠 아래 = 다음 칸
+            else return;
+            var desktop = GetComponentInChildren<DesktopXriDriver>();
+            if (desktop != null) desktop.EquipSelected();
         }
 
         private void UpdateFocus(UIManager ui)
@@ -85,7 +88,11 @@ namespace MagicEscape
             if (viewCamera == null) return;
 
             Ray ray = viewCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-            if (Physics.Raycast(ray, out RaycastHit hit, interactDistance, interactMask, QueryTriggerInteraction.Ignore))
+            // Match the desktop ray: do not prompt to pick up our own held item.
+            int mask = interactMask;
+            if (viewCamera.TryGetComponent<DesktopXriDriver>(out var desktop))
+                mask &= desktop.ray.raycastMask;
+            if (Physics.Raycast(ray, out RaycastHit hit, interactDistance, mask, QueryTriggerInteraction.Ignore))
             {
                 IInteractable target = hit.collider.GetComponentInParent<IInteractable>();
                 if (target != null)

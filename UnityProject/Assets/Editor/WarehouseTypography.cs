@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using TMPro;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.TextCore.LowLevel;
 using Object=UnityEngine.Object;
@@ -23,15 +24,31 @@ namespace MagicEscape.EditorTools
     }
     public static partial class ClassroomBuilder
     {
+        // Re-bake only the text layer without reassigning unrelated scene IDs.
+        public static void WarehouseTypographyApply()
+        {
+            var scene = EditorSceneManager.OpenScene(WarehousePath);
+            ConfigureWarehouseTypography();
+            EditorSceneManager.SaveScene(scene);
+            AssetDatabase.SaveAssets();
+        }
+
         static void ConfigureWarehouseTypography()
         {
-            const string path="Assets/Art/Warehouse/GowunBatang-Warehouse-SDF.asset";
+            const string path="Assets/Art/Warehouse/NotoSansKR-Warehouse-SDF.asset";
             var font=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(path);
             if(font==null)
             {
-                font=TMP_FontAsset.CreateFontAsset(AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/GowunBatang-Regular.ttf"),64,9,GlyphRenderMode.SDFAA,4096,4096,AtlasPopulationMode.Dynamic,true);
+                font=TMP_FontAsset.CreateFontAsset(AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/NotoSansKR.ttf"),64,9,GlyphRenderMode.SDFAA,4096,4096,AtlasPopulationMode.Dynamic,true);
                 AssetDatabase.CreateAsset(font,path);AssetDatabase.AddObjectToAsset(font.material,font);
             }
+            // The bundled variable font defaults to Thin. Thicken its SDF without
+            // changing the shared Classroom material or requiring runtime fallback.
+            font.normalStyle = .55f;
+            font.boldStyle = .85f;
+            font.material.SetFloat("_WeightNormal", font.normalStyle);
+            font.material.SetFloat("_WeightBold", font.boldStyle);
+            EditorUtility.SetDirty(font.material);
             font.atlasPopulationMode=AtlasPopulationMode.Dynamic;
             string corpus=WarehouseFontCorpus.Required();
             font.TryAddCharacters(corpus,out string missing);
@@ -42,6 +59,8 @@ namespace MagicEscape.EditorTools
             font.atlasPopulationMode=AtlasPopulationMode.Static;EditorUtility.SetDirty(font);
             foreach(var text in Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include,FindObjectsSortMode.None))
             {
+                if (text.name == "ArtCredits")
+                    text.text = text.text.Replace("Gowun Batang / Nanum Pen Script", "Noto Sans KR");
                 text.font=font;text.fontSharedMaterial=font.material;
             }
         }
