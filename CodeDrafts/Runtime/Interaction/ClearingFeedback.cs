@@ -12,7 +12,9 @@ namespace MagicEscape
         Renderer[] surfaces;
         MaterialPropertyBlock[] original;
         AudioSource drag, impact;
+        public AudioClip softImpact, softDrag;
         AudioClip scrapeClip, thumpClip;
+        float nextImpact;
         ParticleSystem dust;
         Vector3 previous;
         bool highlighted, moving, wasSelected;
@@ -33,8 +35,9 @@ namespace MagicEscape
             for (int i=0;i<surfaces.Length;i++) { original[i]=new MaterialPropertyBlock(); surfaces[i].GetPropertyBlock(original[i]); }
             drag=gameObject.AddComponent<AudioSource>(); impact=gameObject.AddComponent<AudioSource>();
             foreach(var s in new[]{drag,impact}) { s.playOnAwake=false; s.spatialBlend=1; s.minDistance=.6f; s.maxDistance=6; }
-            scrapeClip=MakeSound("Wood friction",true); thumpClip=MakeSound("Wood landing",false);
-            drag.clip=scrapeClip; drag.loop=true; drag.volume=.17f; impact.volume=.32f;
+            scrapeClip=softDrag != null ? softDrag : MakeSound("Wood friction",true);
+            thumpClip=softImpact != null ? softImpact : MakeSound("Wood landing",false);
+            drag.clip=scrapeClip; drag.loop=true; drag.volume=.085f; impact.volume=.16f;
             dust=MakeParticles(transform,"Clearing dust",new Color(.55f,.48f,.35f,.28f),.10f);
             previous=transform.position;
         }
@@ -62,10 +65,18 @@ namespace MagicEscape
             if(now && !moving) { drag.Play(); dust.Emit(8); }
             bool released=wasSelected && !interactable.isSelected;
             if(!now && moving) drag.Stop();
-            if(released || (!now && moving && !interactable.isSelected)) { impact.PlayOneShot(thumpClip); dust.Emit(14); ImpactCount++; }
+            if(released || (!now && moving && !interactable.isSelected))
+            {
+                if(Time.unscaledTime >= nextImpact)
+                {
+                    impact.PlayOneShot(thumpClip);
+                    nextImpact = Time.unscaledTime + .18f;
+                }
+                dust.Emit(14); ImpactCount++;
+            }
             moving=now;wasSelected=interactable.isSelected; previous=transform.position;
         }
-        void OnDestroy() { if(scrapeClip!=null)Destroy(scrapeClip); if(thumpClip!=null)Destroy(thumpClip); }
+        void OnDestroy() { if(softDrag==null && scrapeClip!=null)Destroy(scrapeClip); if(softImpact==null && thumpClip!=null)Destroy(thumpClip); }
         static AudioClip MakeSound(string name,bool friction)
         {
             const int rate=22050; int count=friction?rate:rate/4; var data=new float[count];

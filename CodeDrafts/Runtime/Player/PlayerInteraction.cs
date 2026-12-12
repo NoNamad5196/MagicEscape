@@ -60,14 +60,19 @@ namespace MagicEscape
             HandleInventoryInput();
             if (_input.ObjectivePressed) ui.ToggleObjective();
 
-            UpdateFocus(ui);
+            if (Inventory != null && Inventory.NotebookSelected)
+            {
+                ClearFocus(ui);
+                ui.SetPrompt(FindFirstObjectByType<VrXriDriver>() != null ? "[트리거] 실습 수첩 펼치기" : "실습 수첩 펼치기");
+            }
+            else UpdateFocus(ui);
             if (_input.InteractPressed)
             {
                 var desktop = GetComponentInChildren<DesktopXriDriver>();
                 if (desktop != null) desktop.Click(); // E is an alias for the same XRI transaction, never a second grab path.
                 else if (_current != null && FindFirstObjectByType<RigSelector>() == null) _current.Interact(this);
                 else return;
-                AudioManager.Play(SfxId.Interact);
+                if (desktop == null) AudioManager.Play(SfxId.Interact);
             }
         }
 

@@ -44,6 +44,8 @@ namespace MagicEscape
         [SerializeField] private AudioClip bgmClip;
         [SerializeField] private SfxEntry[] clips;
 
+        readonly System.Collections.Generic.Dictionary<SfxId, float> nextPlay = new System.Collections.Generic.Dictionary<SfxId, float>();
+
         private void Awake()
         {
             if (Instance != null && Instance != this) { Destroy(gameObject); return; }
@@ -74,9 +76,11 @@ namespace MagicEscape
         public void PlaySfx(SfxId id)
         {
             if (sfxSource == null || clips == null) return;
+            if (nextPlay.TryGetValue(id, out float until) && Time.unscaledTime < until) return;
             foreach (SfxEntry entry in clips)
             {
                 if (entry.id != id || entry.clip == null) continue;
+                nextPlay[id] = Time.unscaledTime + .12f;
                 sfxSource.PlayOneShot(entry.clip, entry.volume <= 0f ? 1f : entry.volume);
                 return;
             }

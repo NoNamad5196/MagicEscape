@@ -5,6 +5,7 @@ namespace MagicEscape.Core
     /// </summary>
     public static class ItemIds
     {
+        public const string Notebook = "practice_notebook";
         public const string Moonpetal = "ing_moonpetal";
         public const string SalamanderScale = "ing_salamander_scale";
         public const string CrystalDust = "ing_crystal_dust";

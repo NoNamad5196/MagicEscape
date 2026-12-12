@@ -18,7 +18,7 @@ namespace MagicEscape.EditorTools
         {
             string source=string.Concat(new[]{"Assets/Scripts","Assets/Editor"}.SelectMany(p=>Directory.GetFiles(p,"*.cs",SearchOption.AllDirectories)).Select(File.ReadAllText));
             string constants=string.Concat(typeof(MagicEscape.Core.GameText).GetFields(System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Static).Where(f=>f.FieldType==typeof(string)).Select(f=>(string)f.GetValue(null)));
-            string authored=constants+string.Concat(Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include,FindObjectsSortMode.None).Select(t=>t.text));
+            string authored=constants+UIManager.NotebookTitle+UIManager.NotebookBody+string.Concat(Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include,FindObjectsSortMode.None).Select(t=>t.text));
             return new string((source.Where(IsKorean).Concat(authored.Where(c=>!char.IsControl(c))).Concat(Enumerable.Range(32,95).Select(c=>(char)c))).Distinct().OrderBy(c=>c).ToArray());
         }
     }

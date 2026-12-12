@@ -153,9 +153,26 @@ namespace MagicEscape
             ReadingChanged?.Invoke(true);
         }
 
+        public const string NotebookTitle = "낡은 실습 수첩";
+        public const string NotebookBody =
+            "창고 문은 봉인등 세 개가 모두 꺼져야 열린다.\n\n" +
+            "하나. 칠판 그림과 벽에 걸린 액자를 맞춰 보고, 그 순서대로 제단 문양석을 누른다.\n" +
+            "둘. 마법서에 그려진 대로 가마솥에 재료를 넣는다.\n" +
+            "셋. 완성한 물약을 문 옆 봉인 장치에 쓴다.\n\n" +
+            "상자 안과 천 밑을 잘 살필 것. 필요한 건 대개 그 아래에 있다.\n\n" +
+            "E·좌클릭 살펴보기/사용    1–8·휠 물건 고르기    우클릭 내려놓기    Tab 목표";
+
+        public void ReadNotebook()
+        {
+            if (toastRoot != null) toastRoot.SetActive(false);
+            SetPrompt(null);
+            ShowRead(NotebookTitle, NotebookBody);
+        }
+
         public void CloseRead()
         {
             if (!IsReading) return;
+            InventoryManager.Instance?.PutAwayNotebook();
             readPanel.SetActive(false);
             ReadingChanged?.Invoke(false);
         }

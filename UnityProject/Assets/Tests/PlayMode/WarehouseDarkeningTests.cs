@@ -15,7 +15,8 @@ public class WarehouseDarkeningTests
     {
         yield return SceneManager.LoadSceneAsync("Warehouse");yield return null;
         Object.FindFirstObjectByType<RigSelector>().Apply(false);
-        GameManager.Instance.StartGame();GameManager.Instance.SkipPresentation();yield return null;
+        GameManager.Instance.StartGame();GameManager.Instance.SkipPresentation();
+        InventoryManager.Instance.PutAwayNotebook();yield return null;
     }
     public static IEnumerator Capture(string name)
     {

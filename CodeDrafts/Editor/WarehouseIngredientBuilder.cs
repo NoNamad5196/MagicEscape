@@ -149,7 +149,7 @@ namespace MagicEscape.EditorTools
     data.icon=BakeWarehouseIngredientIcon(model,item.ItemId);EditorUtility.SetDirty(data);Set(item,"item",data);
    }
    var catalog=ItemKeys.Select(id=>Object.FindObjectsByType<ItemPickup>(FindObjectsInactive.Include,FindObjectsSortMode.None).First(p=>p.ItemId==id).Item).ToArray();
-   Set(SceneComponent<InventoryManager>(),"itemCatalog",catalog);
+   Set(SceneComponent<InventoryManager>(),"itemCatalog",catalog.Append(NotebookData()).ToArray());
   }
   static Sprite BakeWarehouseIngredientIcon(Transform model,string id)
   {

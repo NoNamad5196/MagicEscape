@@ -28,24 +28,26 @@ namespace MagicEscape
         public bool PrimaryPressed { get; private set; }
         public bool DropPressed { get; private set; }
         public bool RigTogglePressed { get; private set; }
+        public bool NotebookPressed { get; private set; }
         public bool LeftSelect { get; private set; }
         public bool RightSelect { get; private set; }
         public bool TeleportHeld { get; private set; }
         public Vector2 SnapTurn { get; private set; }
 #if ENABLE_INPUT_SYSTEM
-        UnityEngine.InputSystem.InputAction leftGrab, rightGrab, leftTeleport, snapTurn;
+        UnityEngine.InputSystem.InputAction leftGrab, rightGrab, leftTeleport, snapTurn, notebook;
         void Awake()
         {
             leftGrab = new InputAction("Left select", InputActionType.Button, "<XRController>{LeftHand}/gripPressed");
             leftGrab.AddBinding("<XRController>{LeftHand}/triggerPressed");
             rightGrab = new InputAction("Right select", InputActionType.Button, "<XRController>{RightHand}/gripPressed");
             rightGrab.AddBinding("<XRController>{RightHand}/triggerPressed");
+            notebook = new InputAction("Notebook", InputActionType.Button, "<XRController>{RightHand}/primaryButton");
             leftTeleport = new InputAction("Teleport", InputActionType.Button, "<XRController>{LeftHand}/primaryButton");
             snapTurn = new InputAction("Snap turn", InputActionType.Value, "<XRController>{RightHand}/primary2DAxis");
         }
-        void OnEnable() { leftGrab.Enable(); rightGrab.Enable(); leftTeleport.Enable(); snapTurn.Enable(); }
-        void OnDisable() { leftGrab.Disable(); rightGrab.Disable(); leftTeleport.Disable(); snapTurn.Disable(); }
-        void OnDestroy() { leftGrab.Dispose(); rightGrab.Dispose(); leftTeleport.Dispose(); snapTurn.Dispose(); }
+        void OnEnable() { leftGrab.Enable(); rightGrab.Enable(); leftTeleport.Enable(); snapTurn.Enable(); notebook.Enable(); }
+        void OnDisable() { leftGrab.Disable(); rightGrab.Disable(); leftTeleport.Disable(); snapTurn.Disable(); notebook.Disable(); }
+        void OnDestroy() { leftGrab.Dispose(); rightGrab.Dispose(); leftTeleport.Dispose(); snapTurn.Dispose(); notebook.Dispose(); }
 #endif
         public bool PausePressed { get; private set; }
         public bool ObjectivePressed { get; private set; }
@@ -70,6 +72,7 @@ namespace MagicEscape
 #if ENABLE_INPUT_SYSTEM
         private void ReadNewInputSystem()
         {
+            NotebookPressed = notebook.WasPressedThisFrame();
             LeftSelect = leftGrab.IsPressed(); RightSelect = rightGrab.IsPressed();
             TeleportHeld = leftTeleport.IsPressed(); SnapTurn = snapTurn.ReadValue<Vector2>();
             Keyboard kb = Keyboard.current;

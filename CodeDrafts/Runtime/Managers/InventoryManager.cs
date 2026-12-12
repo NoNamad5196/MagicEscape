@@ -6,7 +6,7 @@ namespace MagicEscape
 {
     /// <summary>
     /// Core.InventoryModel 래퍼. itemId ↔ ItemData(아이콘·이름) 조회를 담당한다.
-    /// itemCatalog에 7개 ItemData를 모두 등록해야 아이콘이 표시된다.
+    /// itemCatalog에 ItemData를 모두 등록해야 아이콘이 표시된다.
     /// </summary>
     [DefaultExecutionOrder(-60)]
     [DisallowMultipleComponent]
@@ -54,12 +54,36 @@ namespace MagicEscape
 
         public bool TryAdd(string itemId)
         {
+            if (itemId == ItemIds.Notebook) return false;
             bool ok = Model.TryAdd(itemId);
             if (ok) AudioManager.Play(SfxId.Pickup);
             return ok;
         }
 
-        public bool Remove(string itemId) => Model.Remove(itemId);
+        public bool NotebookSelected => SelectedItemId == ItemIds.Notebook;
+
+        public void GiveNotebook()
+        {
+            if (itemCatalog == null || Contains(ItemIds.Notebook)) return;
+            foreach (var data in itemCatalog)
+                if (data != null && data.itemId == ItemIds.Notebook)
+                {
+                    Model.TryAdd(data.itemId);
+                    return;
+                }
+        }
+
+        public void PutAwayNotebook()
+        {
+            if (NotebookSelected) Select(Math.Min(Model.Count, Model.Capacity - 1));
+        }
+
+        public bool Remove(string itemId)
+        {
+            if (itemId == ItemIds.Notebook || !Model.Remove(itemId)) return false;
+            if (Model.Count == 1) PutAwayNotebook();
+            return true;
+        }
         public bool Contains(string itemId) => Model.Contains(itemId);
         public void Select(int index) => Model.Select(index);
         public void SelectNext(int direction) => Model.SelectNext(direction);

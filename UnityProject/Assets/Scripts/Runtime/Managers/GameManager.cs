@@ -72,6 +72,7 @@ namespace MagicEscape
         public void StartGame()
         {
             if(Progression.Flow!=GameFlowState.Title)return;
+            InventoryManager.Instance?.GiveNotebook();
             Progression.StartGame();
             var presentation=FindFirstObjectByType<RoomPresentation>();
             if(presentation!=null)presentation.BeginOpening();

@@ -169,6 +169,21 @@ namespace MagicEscape.Core.Tests
         }
 
         [Fact]
+        public void Notebook_is_never_a_puzzle_input()
+        {
+            var pot = PotionPuzzleLogic.CreateDefault();
+            pot.Activate();
+            Assert.Equal(PotionInputResult.NotIngredient, pot.Add(ItemIds.Notebook));
+            Assert.Equal(0, pot.FailCount);
+            var seal = Revealed();
+            foreach (var side in new[] { SocketSide.Left, SocketSide.Right })
+            {
+                Assert.Equal(SealActionResult.InvalidItem, seal.InsertCrystal(side, ItemIds.Notebook));
+                Assert.False(seal.IsSocketFilled(side));
+            }
+        }
+
+        [Fact]
         public void Dormant_device_reports_dormant_everywhere()
         {
             var s = new SealPuzzleLogic();

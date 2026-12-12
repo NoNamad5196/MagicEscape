@@ -102,6 +102,9 @@ namespace MagicEscape
             SetProgress(GameManager.Instance!=null?GameManager.Instance.Progression.SolvedCount:0,false);
             for(int i=0;i<sealLamps.Length;i++)if(sealLamps[i]!=null)sealLamps[i].SetActive(i>=BrightnessStage);
             if(altarCircle!=null)altarCircle.SetGlow(new Color(.15f,.12f,.055f));SetBlocked(false);
+            if (InventoryManager.Instance != null && InventoryManager.Instance.NotebookSelected)
+                UIManager.Instance.ShowToast(FindFirstObjectByType<VrXriDriver>() != null
+                    ? "오른손 A로 수첩 선택 · 트리거로 펼치기/닫기" : "1번 슬롯의 수첩을 펼쳐 보자 [E]");
         }
         /// <summary>Explicit deterministic test/debug path, also used by any-key opening skip.</summary>
         public void SkipPresentation()

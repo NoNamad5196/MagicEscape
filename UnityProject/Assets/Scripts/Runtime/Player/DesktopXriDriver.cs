@@ -22,7 +22,7 @@ namespace MagicEscape
             if (ray.hasSelection && ray.interactablesSelected[0] is XriClearable moving && moving.kind == ClearingKind.Slide && !input.PrimaryHeld) Drop();
             // InputReader owns hardware sampling; click toggles a manager-owned XRI selection.
             if (input.PrimaryPressed) Click();
-            if (input.DropPressed) Drop();
+            if (input.DropPressed) { Drop(); InventoryManager.Instance?.PutAwayNotebook(); }
         }
         // Only explicit hotbar input equips. Inventory Changed also fires during
         // socket commits and list compaction, when re-entering XRI would be unsafe.
@@ -58,6 +58,7 @@ namespace MagicEscape
         }
         public void Click()
         {
+            if (InventoryManager.Instance.NotebookSelected) { UIManager.Instance.ReadNotebook(); return; }
             if (!ray.TryGetCurrent3DRaycastHit(out var hit)) return;
             if (ray.hasSelection && Held == null) { Drop(); return; }
             var socket = hit.collider.GetComponentInParent<XriPuzzleSocket>();

@@ -16,7 +16,8 @@ public class WarehouseStage11VisualTests
     {
         yield return SceneManager.LoadSceneAsync("Warehouse");yield return null;
         Object.FindFirstObjectByType<RigSelector>().Apply(false);
-        GameManager.Instance.StartGame();GameManager.Instance.SkipPresentation();yield return null;yield return null;
+        GameManager.Instance.StartGame();GameManager.Instance.SkipPresentation();
+        InventoryManager.Instance.PutAwayNotebook();yield return null;yield return null;
     }
     [UnityTest] public IEnumerator NewCoversBlockThenRevealAndResetAllThreeTargets()
     {

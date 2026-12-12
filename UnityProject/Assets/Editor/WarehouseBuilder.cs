@@ -144,7 +144,7 @@ namespace MagicEscape.EditorTools
             foreach (var t in geometry.GetComponentsInChildren<Transform>(true))
                 if (t.GetComponent<Collider>() != null && t.GetComponent<HandlingProfile>() == null) t.gameObject.AddComponent<HandlingProfile>();
             ConfigureWarehouseDarkening();
-            ConfigureXri(); ConfigureClearing(); ConfigureWarehouseStage7(); ConfigureWarehouseStage10(); ConfigureWarehouseStage12(); ConfigureWarehouseStage13(); ConfigureWarehouseStage14(); ConfigureWarehouseTypography(); ConfigureWarehouseIngredients(); ConfigureWarehouseSeparation(); SceneComponent<PotionPuzzle>().gameObject.AddComponent<WarehouseIngredientDrop>(); ConfigureOpenXR();
+            ConfigureXri(); ConfigureClearing(); ConfigureWarehouseStage7(); ConfigureWarehouseStage10(); ConfigureWarehouseStage12(); ConfigureWarehouseStage13(); ConfigureWarehouseStage14(); ConfigureWarehouseTypography(); ConfigureWarehouseIngredients(); ConfigureWarehouseSeparation(); ConfigureStage18(); SceneComponent<PotionPuzzle>().gameObject.AddComponent<WarehouseIngredientDrop>(); ConfigureOpenXR();
             // The resized corridor can expose the scene background above its dark doorway.
             // Both rigs must see black, never the default blue skybox / a false dawn.
             foreach(var camera in Object.FindObjectsByType<Camera>(FindObjectsInactive.Include,FindObjectsSortMode.None))
@@ -152,10 +152,14 @@ namespace MagicEscape.EditorTools
             EditorSceneManager.SaveScene(SceneManager.GetActiveScene(), WarehousePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(WarehousePath, true), new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
-            Directory.CreateDirectory("../docs/validation/warehouse");
-            File.WriteAllLines("../docs/validation/warehouse/scene-manifest.txt", Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None).Select(t => Hierarchy(t) + "|" + t.position.ToString("F3")).OrderBy(x => x));
+            WriteWarehouseManifest();
             Debug.Log("WAREHOUSE_GENERATED: stage 4 lighting; shared XRI; no player build");
             }
+        }
+        static void WriteWarehouseManifest()
+        {
+            Directory.CreateDirectory("../docs/validation/warehouse");
+            File.WriteAllLines("../docs/validation/warehouse/scene-manifest.txt", Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None).Select(t => Hierarchy(t) + "|" + t.position.ToString("F3")).OrderBy(x => x));
         }
         // Separate Warehouse allowlist asset: Classroom's answered plate is never reused.
         static void ConfigureWarehouseChalk()

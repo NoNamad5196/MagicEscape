@@ -782,6 +782,118 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6719935}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &9205556
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9205557}
+  - component: {fileID: 9205560}
+  - component: {fileID: 9205559}
+  - component: {fileID: 9205558}
+  m_Layer: 0
+  m_Name: ChestLidApron
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9205557
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9205556}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.14, z: -0.63}
+  m_LocalScale: {x: 0.91, y: 0.22, z: 0.07}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 958770982}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &9205558
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9205556}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: aab08041379cd924eb343b57823378d2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &9205559
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9205556}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &9205560
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9205556}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &9399128
 GameObject:
   m_ObjectHideFlags: 0
@@ -1488,6 +1600,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MagicEscape.Runtime::MagicEscape.ClearingFeedback
   highlightMix: 0.1
   highlightEmission: 0.015
+  softImpact: {fileID: 8300000, guid: e39eb65c23561e54b91454c13965c3d6, type: 3}
+  softDrag: {fileID: 0}
 --- !u!114 &14914315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3633,7 +3747,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -9198,7 +9312,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1350, y: 350}
+  m_SizeDelta: {x: 1350, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &57731326
 GameObject:
@@ -13705,6 +13819,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MagicEscape.Runtime::MagicEscape.ClearingFeedback
   highlightMix: 0.38
   highlightEmission: 0.12
+  softImpact: {fileID: 8300000, guid: e39eb65c23561e54b91454c13965c3d6, type: 3}
+  softDrag: {fileID: 0}
 --- !u!114 &99444984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45677,7 +45793,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -59101,6 +59217,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 50844e5d3cf09b447a5927c8817c429c, type: 2}
   - {fileID: 11400000, guid: 30a0cc271798aeb40b4402ab5a6cbe1f, type: 2}
   - {fileID: 11400000, guid: fb36107f9650efa459be9ed584d6b3b3, type: 2}
+  - {fileID: 11400000, guid: 4571f735f4d335b46941b808ae122a54, type: 2}
 --- !u!4 &398560907
 Transform:
   m_ObjectHideFlags: 0
@@ -65289,6 +65406,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MagicEscape.Runtime::MagicEscape.ClearingFeedback
   highlightMix: 0.38
   highlightEmission: 0.12
+  softImpact: {fileID: 8300000, guid: 4d6fc9fbdd2842a48b204dc9ed0e4c79, type: 3}
+  softDrag: {fileID: 8300000, guid: 4d6fc9fbdd2842a48b204dc9ed0e4c79, type: 3}
 --- !u!114 &479043463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68626,6 +68745,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MagicEscape.Runtime::MagicEscape.ClearingFeedback
   highlightMix: 0.38
   highlightEmission: 0.12
+  softImpact: {fileID: 8300000, guid: e39eb65c23561e54b91454c13965c3d6, type: 3}
+  softDrag: {fileID: 0}
 --- !u!114 &536839218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91900,6 +92021,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MagicEscape.Runtime::MagicEscape.ClearingFeedback
   highlightMix: 0.38
   highlightEmission: 0.12
+  softImpact: {fileID: 8300000, guid: 4d6fc9fbdd2842a48b204dc9ed0e4c79, type: 3}
+  softDrag: {fileID: 8300000, guid: 4d6fc9fbdd2842a48b204dc9ed0e4c79, type: 3}
 --- !u!114 &642952633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94258,6 +94381,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MagicEscape.Runtime::MagicEscape.ClearingFeedback
   highlightMix: 0.38
   highlightEmission: 0.12
+  softImpact: {fileID: 8300000, guid: e39eb65c23561e54b91454c13965c3d6, type: 3}
+  softDrag: {fileID: 0}
 --- !u!114 &672926431
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107741,6 +107866,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MagicEscape.Runtime::MagicEscape.ClearingFeedback
   highlightMix: 0.38
   highlightEmission: 0.12
+  softImpact: {fileID: 8300000, guid: e39eb65c23561e54b91454c13965c3d6, type: 3}
+  softDrag: {fileID: 0}
 --- !u!114 &714413131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121924,32 +122051,32 @@ MonoBehaviour:
   bgmClip: {fileID: 0}
   clips:
   - id: 0
-    clip: {fileID: 8300000, guid: 4dae4cc27eca12649a5d8eea0c3b6114, type: 3}
-    volume: 0.5
+    clip: {fileID: 8300000, guid: e39eb65c23561e54b91454c13965c3d6, type: 3}
+    volume: 0.2
   - id: 1
-    clip: {fileID: 8300000, guid: a5f663c3f5be7674a97013a9ff0c6638, type: 3}
-    volume: 0.5
+    clip: {fileID: 8300000, guid: 8c88af623ee036c439abd67770bc7b36, type: 3}
+    volume: 0.2
   - id: 2
-    clip: {fileID: 8300000, guid: 1982e16d7dd751848aae907fb238c13e, type: 3}
-    volume: 0.5
+    clip: {fileID: 8300000, guid: 61215b13f6f2e724ab01752116bd142f, type: 3}
+    volume: 0.2
   - id: 3
     clip: {fileID: 8300000, guid: 37f79519d1d24db42bd5e717e92e26d9, type: 3}
     volume: 0.5
   - id: 4
-    clip: {fileID: 8300000, guid: 39540db50adb37b4ea4b9538eb10c86d, type: 3}
-    volume: 0.5
+    clip: {fileID: 8300000, guid: 61215b13f6f2e724ab01752116bd142f, type: 3}
+    volume: 0.2
   - id: 5
-    clip: {fileID: 8300000, guid: 1982e16d7dd751848aae907fb238c13e, type: 3}
-    volume: 0.5
+    clip: {fileID: 8300000, guid: 8c88af623ee036c439abd67770bc7b36, type: 3}
+    volume: 0.2
   - id: 6
     clip: {fileID: 8300000, guid: 2f0d0e8ab8ce815449245f36885da002, type: 3}
     volume: 0.5
   - id: 7
-    clip: {fileID: 8300000, guid: 73b4b5903d78dc54c8d2b8927a1d8322, type: 3}
-    volume: 0.5
+    clip: {fileID: 8300000, guid: 8c88af623ee036c439abd67770bc7b36, type: 3}
+    volume: 0.2
   - id: 8
-    clip: {fileID: 8300000, guid: e18370f4096b7484d81bb5cb5ecf7213, type: 3}
-    volume: 0.5
+    clip: {fileID: 8300000, guid: 61215b13f6f2e724ab01752116bd142f, type: 3}
+    volume: 0.2
   - id: 9
     clip: {fileID: 8300000, guid: be537ead3d29fa34ba4035042708bb54, type: 3}
     volume: 0.5
@@ -121966,8 +122093,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 736eb81671d3a464eb1c3c96da26ed5f, type: 3}
     volume: 0.5
   - id: 14
-    clip: {fileID: 8300000, guid: 4dae4cc27eca12649a5d8eea0c3b6114, type: 3}
-    volume: 0.5
+    clip: {fileID: 8300000, guid: e39eb65c23561e54b91454c13965c3d6, type: 3}
+    volume: 0.12
 --- !u!4 &855780311
 Transform:
   m_ObjectHideFlags: 0
@@ -130825,8 +130952,8 @@ Transform:
   m_GameObject: {fileID: 938246351}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.33, z: -0.315}
-  m_LocalScale: {x: 1.05, y: 0.5, z: 0.07}
+  m_LocalPosition: {x: 0, y: 0.22, z: -0.315}
+  m_LocalScale: {x: 0.91, y: 0.28, z: 0.07}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1921930330}
@@ -132726,6 +132853,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1306709196}
+  - {fileID: 9205557}
   m_Father: {fileID: 1921930330}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &958770983
@@ -132742,6 +132870,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MagicEscape.Runtime::MagicEscape.ClearingFeedback
   highlightMix: 0.38
   highlightEmission: 0.12
+  softImpact: {fileID: 8300000, guid: e39eb65c23561e54b91454c13965c3d6, type: 3}
+  softDrag: {fileID: 0}
 --- !u!114 &958770984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132757,6 +132887,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 671633908}
   m_Colliders:
   - {fileID: 1306709198}
+  - {fileID: 9205559}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -136949,7 +137080,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -164127,7 +164258,7 @@ Transform:
   m_GameObject: {fileID: 1306709195}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.35}
+  m_LocalPosition: {x: 0, y: 0, z: -0.315}
   m_LocalScale: {x: 1.05, y: 0.07, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -228241,7 +228372,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -240461,7 +240592,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -264823,7 +264954,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1921930329}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
   m_LocalPosition: {x: -3.25, y: 0.6, z: -2.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -271326,7 +271457,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -283910,7 +284041,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -290130,7 +290261,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
